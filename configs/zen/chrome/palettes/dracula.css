@@ -1,0 +1,9 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Zen Browser — Dracula palette.
+ *
+ *  Imported from chrome/userChrome.css. The selected wrapper in
+ *  palettes/ pulls in the palette tokens and the shared UI layer.
+ * ═══════════════════════════════════════════════════════════════ */
+
+@import url("colors/dracula.css");
+@import url("base.css");

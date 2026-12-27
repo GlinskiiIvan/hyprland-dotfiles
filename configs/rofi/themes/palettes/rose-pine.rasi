@@ -1,0 +1,32 @@
+/**
+ * Rosé Pine — https://rosepinetheme.com/
+ *
+ * Test palette: the same semantic tokens as the other themes,
+ * plus the existing a.png wallpaper.
+ **/
+
+* {
+    bg:            #191724;  /* base */
+    bg-alt:        #1f1d2e;  /* surface */
+    bg-elevated:   #26233a;  /* overlay */
+    bg-muted:      #403d52;  /* highlight med */
+
+    fg:            #e0def4;  /* text */
+    fg-alt:        #908caa;  /* subtle */
+    fg-bright:     #e0def4;  /* text, brightest */
+    fg-muted:      #6e6a86;  /* muted */
+
+    accent:        #ebbcba;  /* rose */
+    accent-alt:    #eb6f92;  /* love */
+    accent-strong: #6e6a86;  /* muted — dark selection */
+
+    info:    #c4a7e7;        /* iris */
+    stroke:  #403d52;        /* highlight med */
+    urgent:  #eb6f92;        /* love */
+    warning: #f6c177;        /* gold */
+    success: #9ccfd8;        /* foam */
+
+    /* Wallpaper: one entry per aspect ratio, see palettes/nord.rasi. */
+    wallpaper-tall: url("~/.config/rofi/images/rose_pine.jpg", height);
+    wallpaper-wide: url("~/.config/rofi/images/rose_pine.jpg", width);
+}

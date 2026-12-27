@@ -1,0 +1,10 @@
+neovim
+zsh
+
+# Runtime dependencies of the Zen Browser tarball. The browser itself
+# is installed separately by bootstrap.sh.
+gtk3
+libxt
+nss
+dbus-glib
+ffmpeg

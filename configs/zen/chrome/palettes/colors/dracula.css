@@ -1,0 +1,47 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Dracula — https://draculatheme.com/
+ *
+ *  Semantic palette tokens, matching
+ *  nvim/lua/themes/palettes/dracula.lua token for token:
+ *
+ *    bg         #282a36   editor / browser content (Normal)
+ *    bg_alt     #44475a   sidebar / panels (NormalFloat, Pmenu)
+ *    bg_elevated #4d5066  hover / borders (CursorLine, FloatBorder)
+ *    bg_muted   #6272a4   selection (Visual)
+ *    fg         #f8f8f2   body text
+ *    fg_alt     #e2e2dc   soft text
+ *    fg_bright  #ffffff   emphasis
+ *    fg_muted   #6272a4   hints / line numbers
+ *    accent     #bd93f9   primary accent (purple)
+ *    accent_alt #50fa7b   accent variant (green)
+ *    accent_strong #6272a4
+ *    info       #bd93f9   purple
+ *    stroke     #4d5066   borders / dividers
+ *    urgent     #ff5555
+ *    warning    #f1fa8c
+ *    success    #50fa7b
+ * ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --theme-bg: #282a36;
+  --theme-bg-alt: #44475a;
+  --theme-bg-elevated: #4d5066;
+  --theme-bg-muted: #6272a4;
+
+  --theme-fg: #f8f8f2;
+  --theme-fg-alt: #e2e2dc;
+  --theme-fg-bright: #ffffff;
+  --theme-fg-muted: #6272a4;
+
+  --theme-accent: #bd93f9;
+  --theme-accent-alt: #50fa7b;
+  --theme-accent-strong: #6272a4;
+  --theme-info: #bd93f9;
+  --theme-stroke: #4d5066;
+  --theme-urgent: #ff5555;
+  --theme-warning: #f1fa8c;
+  --theme-success: #50fa7b;
+
+  --theme-font: "MesloLGM Nerd Font Mono", "MesloLGS Nerd Font Mono",
+    "MesloLGM Nerd Font", monospace;
+}

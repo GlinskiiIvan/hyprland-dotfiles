@@ -1,0 +1,300 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Zen Browser — shared UI layer.
+ *
+ *  Maps the semantic palette tokens (--theme-bg, --theme-fg, …)
+ *  onto Zen/Firefox chrome variables. A palette file in
+ *  chrome/palettes/colors/ supplies those tokens; the selected
+ *  wrapper (palettes/<name>.css) imports the tokens and this file.
+ * ═══════════════════════════════════════════════════════════════ */
+
+/* Force the dark branch of every light-dark() in the Zen chrome. */
+:root,
+#browser,
+panel,
+menupopup,
+.zen-browser-generic-background,
+#urlbar[breakout-extend],
+#tabbrowser-tabpanels browser[type='content'],
+#zen-toast-container {
+  color-scheme: dark !important;
+}
+
+/* ── Zen variables ← Neovim semantic tokens ───────────────────── */
+:root,
+#browser {
+  /* Accents */
+  --zen-primary-color: var(--theme-accent) !important;
+  --zen-branding-dark: var(--theme-bg) !important;
+  --in-content-accent-color: var(--theme-accent) !important;
+  --in-content-primary-button-background: var(--theme-accent) !important;
+  --in-content-primary-button-background-hover: var(--theme-accent-alt) !important;
+  --in-content-primary-button-background-active: var(--theme-accent-strong) !important;
+  --in-content-primary-button-text-color: var(--theme-bg) !important;
+  --focus-outline-color: var(--theme-accent) !important;
+
+  /* Surfaces: editor/content = Nord0, sidebar/panels = Nord1. */
+  --zen-main-browser-background: var(--theme-bg) !important;
+  --zen-main-browser-background-toolbar: var(--theme-bg) !important;
+  --zen-themed-toolbar-bg-transparent: var(--theme-bg) !important;
+  --zen-browser-content-background: var(--theme-bg) !important;
+  --zen-compact-mode-toolbar-background: var(--theme-bg-alt) !important;
+  --zen-compact-mode-toolbar-acrylic-background: color-mix(
+    in srgb,
+    var(--theme-bg-alt) 80%,
+    transparent
+  ) !important;
+
+  /* Text */
+  --toolbox-textcolor: var(--theme-fg) !important;
+  --toolbar-text-color: var(--theme-fg) !important;
+  --toolbar-color: var(--theme-fg) !important;
+  --toolbar-field-color: var(--theme-fg) !important;
+
+  /* Tabs: NormalFloat sidebar, Visual selected row. */
+  --tab-text-color: var(--theme-fg) !important;
+  --tab-text-color-hover: var(--theme-fg) !important;
+  --tab-text-color-selected: var(--theme-fg) !important;
+  --tab-background-color-hover: var(--theme-bg-elevated) !important;
+  --tab-background-color-selected: var(--theme-bg-muted) !important;
+
+  /* URL bar and panels: Pmenu background + FloatBorder. */
+  --zen-urlbar-background: var(--theme-bg-alt) !important;
+  --toolbar-field-background-color: var(--theme-bg-alt) !important;
+  --toolbar-field-focus-background-color: var(--theme-bg-alt) !important;
+  --arrowpanel-background: var(--theme-bg-alt) !important;
+  --arrowpanel-color: var(--theme-fg) !important;
+  --arrowpanel-border-color: var(--theme-stroke) !important;
+  --panel-color: var(--theme-fg) !important;
+  --panel-description-color: var(--theme-fg-alt) !important;
+  --panel-separator-color: var(--theme-stroke) !important;
+
+  /* Zen's own derived tokens, pinned to the nvim palette. */
+  --zen-colors-secondary: var(--theme-stroke) !important;
+  --zen-colors-tertiary: var(--theme-bg) !important;
+  --zen-colors-hover-bg: var(--theme-bg-elevated) !important;
+  --zen-colors-primary-foreground: var(--theme-fg-bright) !important;
+  --zen-colors-border: var(--theme-stroke) !important;
+  --zen-colors-border-contrast: var(--theme-stroke) !important;
+  --zen-colors-input-bg: var(--theme-bg-alt) !important;
+
+  /* Toolbar/urlbar elements: nvim Pmenu/CursorLine surfaces. */
+  --zen-toolbar-element-bg: var(--theme-bg-alt) !important;
+  --zen-toolbar-element-bg-hover: var(--theme-bg-elevated) !important;
+  --toolbarbutton-background-color-hover: var(--theme-bg-elevated) !important;
+  --toolbarbutton-background-color-active: var(--theme-bg-muted) !important;
+
+  /* Firefox design tokens: the remaining built-in UI (findbar,
+   * autocomplete panels, focus rings, links, secondary buttons). */
+  --toolbar-background-color: var(--theme-bg-alt) !important;
+  --toolbar-field-text-color: var(--theme-fg) !important;
+  --toolbar-field-text-color-focus: var(--theme-fg) !important;
+  --toolbar-field-background-color-focus: var(--theme-bg-alt) !important;
+  --toolbar-field-border-color: var(--theme-stroke) !important;
+  --toolbar-field-border-color-focus: var(--theme-accent) !important;
+  --input-border-color: var(--theme-stroke) !important;
+  --button-background-color-hover: var(--theme-bg-elevated) !important;
+  --button-background-color-active: var(--theme-bg-muted) !important;
+  --color-accent-primary: var(--theme-accent) !important;
+  --color-accent-primary-hover: var(--theme-accent-alt) !important;
+  --color-accent-primary-active: var(--theme-accent-strong) !important;
+  --color-accent-primary-selected: var(--theme-accent) !important;
+  --color-accent-attention: var(--theme-urgent) !important;
+  --text-color: var(--theme-fg) !important;
+  --text-color-error: var(--theme-urgent) !important;
+  --icon-color-critical: var(--theme-urgent) !important;
+  --toolbarbutton-badge-background-color: var(--theme-urgent) !important;
+  --link-color: var(--theme-accent) !important;
+  --link-color-hover: var(--theme-accent-alt) !important;
+  --link-color-active: var(--theme-accent-strong) !important;
+  --background-color-canvas: var(--theme-bg) !important;
+  --background-color-box: var(--theme-bg-alt) !important;
+  --card-background-color: var(--theme-bg-alt) !important;
+  --card-border-color: var(--theme-stroke) !important;
+  --chrome-content-separator-color: var(--theme-stroke) !important;
+  --sidebar-background-color: var(--theme-bg-alt) !important;
+  --sidebar-text-color: var(--theme-fg) !important;
+  --lwt-sidebar-background-color: var(--theme-bg-alt) !important;
+  --lwt-sidebar-text-color: var(--theme-fg) !important;
+  --lwt-toolbar-field-highlight: var(--theme-bg-muted) !important;
+  --lwt-toolbar-field-highlight-text: var(--theme-fg-bright) !important;
+
+  /* Sidebar labels ("Space", "+ New Tab", tab group counters) use a
+   * dimmed variant; Zen derives it from a dark inline currentColor,
+   * so pin it to readable Nord ink instead. */
+  --zen-tabs-dimmed-text-color: color-mix(
+    in srgb,
+    var(--theme-fg) 80%,
+    transparent
+  ) !important;
+
+  --toolbar-color-scheme: dark !important;
+
+  scrollbar-color: var(--theme-bg-muted) var(--theme-bg);
+}
+
+/* Workspace tabs declare their own selected-tab colours inside Zen
+ * (and mark them !important), so repeat the tab choice there. They
+ * also carry an inline dark --toolbox-textcolor; override it too. */
+zen-workspace {
+  --toolbox-textcolor: var(--theme-fg) !important;
+  --zen-tabs-dimmed-text-color: color-mix(
+    in srgb,
+    var(--theme-fg) 80%,
+    transparent
+  ) !important;
+  --tab-background-color-selected: var(--theme-bg-muted) !important;
+  --tab-text-color-selected: var(--theme-fg) !important;
+}
+
+/* Make sure the dimmed labels stay readable on the dark sidebar. */
+.zen-current-workspace-indicator,
+.zen-current-workspace-indicator-name,
+#tabs-newtab-button,
+.tab-group-overflow-count {
+  color: var(--theme-fg) !important;
+}
+
+/* ── Paint layers ───────────────────────────────────────────────
+ * Zen paints the window with generic background layers and writes
+ * their colours inline on the elements themselves, which beats the
+ * inherited values from :root. Override them at the paint layers. */
+
+/* Window/content background: Nord0, like Neovim's Normal. */
+.zen-browser-generic-background {
+  --zen-main-browser-background: var(--theme-bg) !important;
+  --zen-main-browser-background-old: var(--theme-bg) !important;
+}
+
+/* Sidebar (the vertical tab strip): Nord1, like Neovim's
+ * NormalFloat/explorer. Paint #navigator-toolbox itself because the
+ * visible sidebar is transparent over the window background. */
+#navigator-toolbox {
+  --zen-navigator-toolbox-background: var(--theme-bg-alt) !important;
+  background-color: var(--theme-bg-alt) !important;
+}
+
+#zen-toolbar-background,
+.zen-toolbar-background {
+  --zen-main-browser-background: var(--theme-bg-alt) !important;
+  --zen-main-browser-background-old: var(--theme-bg-alt) !important;
+  --zen-main-browser-background-toolbar: var(--theme-bg-alt) !important;
+  --zen-main-browser-background-toolbar-old: var(--theme-bg-alt) !important;
+  --zen-compact-mode-toolbar-background: var(--theme-bg-alt) !important;
+  --zen-compact-mode-toolbar-acrylic-background: color-mix(
+    in srgb,
+    var(--theme-bg-alt) 80%,
+    transparent
+  ) !important;
+}
+
+/* Essential tabs use the same selected-row colour. */
+.tabbrowser-tab[zen-essential="true"] {
+  --tab-background-color-selected: var(--theme-bg-muted) !important;
+}
+
+/* ── URL bar / omnibox ──────────────────────────────────────────
+ * Zen's expanded URL bar paints itself with its own inline-ish
+ * variables; without these it stays black (#1a1a1a), which is what
+ * the "New Tab" search box shows. Match Neovim's Pmenu / PmenuSel. */
+.urlbar-background,
+#urlbar[breakout-extend] .urlbar-background {
+  --zen-urlbar-background-base: var(--theme-bg-alt) !important;
+  --zen-urlbar-background-transparent: var(--theme-bg-alt) !important;
+  --zen-urlbar-floating-outline-color: var(--theme-stroke) !important;
+}
+
+#urlbar-label-box,
+#urlbar-search-mode-indicator {
+  color: var(--theme-bg) !important;
+}
+
+#urlbar-results .urlbarView-row:hover {
+  background-color: var(--theme-bg-elevated) !important;
+}
+
+/* Selected result: Neovim's PmenuSel (accent background, dark ink). */
+#urlbar-results .urlbarView-row[selected] {
+  background-color: var(--theme-accent) !important;
+}
+
+#urlbar-results .urlbarView-row[selected],
+#urlbar-results .urlbarView-row[selected] * {
+  color: var(--theme-bg) !important;
+}
+
+/* ── Native XUL panels and context menus ────────────────────────
+ * Menus and panels use their own surface tokens; by default the
+ * text is the system MenuText/FieldText and menu hovers use the
+ * native system colours. Pin them to Nord/Nvim Pmenu/PmenuSel. */
+menupopup,
+panel {
+  --panel-background-color: var(--theme-bg-alt) !important;
+  --panel-text-color: var(--theme-fg) !important;
+  --panel-border-color: var(--theme-stroke) !important;
+  color: var(--theme-fg) !important;
+}
+
+menupopup menuitem,
+menupopup menu,
+menupopup menucaption {
+  color: var(--theme-fg) !important;
+}
+
+menupopup menuitem[_moz-menuactive]:not([disabled]),
+menupopup menu[_moz-menuactive]:not([disabled]) {
+  background-color: var(--theme-accent) !important;
+  color: var(--theme-bg) !important;
+}
+
+menupopup menuitem[disabled],
+menupopup menu[disabled] {
+  color: var(--theme-fg-muted) !important;
+}
+
+/* Firefox Accounts promo header in the app menu is hardcoded violet;
+ * give it the nvim selected-item accent treatment instead. */
+#appMenu-fxa-sign-in-promo {
+  background-color: var(--theme-accent) !important;
+  color: var(--theme-bg) !important;
+}
+
+#appMenu-fxa-sign-in-promo,
+#appMenu-fxa-sign-in-promo * {
+  color: var(--theme-bg) !important;
+}
+
+/* Find bar, tooltips and the link-status panel have a few hardcoded
+ * system colours outside the tokens above. */
+findbar {
+  background-color: var(--theme-bg-alt) !important;
+  color: var(--theme-fg) !important;
+  border-top-color: var(--theme-stroke) !important;
+}
+
+tooltip {
+  background-color: var(--theme-bg-alt) !important;
+  color: var(--theme-fg) !important;
+  border-color: var(--theme-stroke) !important;
+}
+
+#statuspanel-label {
+  background-color: var(--theme-bg-alt) !important;
+  color: var(--theme-fg) !important;
+  border-color: var(--theme-stroke) !important;
+}
+
+::selection {
+  background-color: var(--theme-bg-muted) !important;
+  color: var(--theme-fg-bright) !important;
+}
+
+/* ── Font ───────────────────────────────────────────────────────
+ * Same family as Neovim in kitty (MesloLG Nerd Font Mono). Applied
+ * to chrome text only; web content keeps the page's own fonts. */
+:root,
+:root *,
+panel,
+menupopup,
+menupopup * {
+  font-family: var(--theme-font) !important;
+}

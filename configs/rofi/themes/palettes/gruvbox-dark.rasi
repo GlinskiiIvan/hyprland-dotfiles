@@ -1,0 +1,33 @@
+/**
+ * Gruvbox Dark — https://github.com/morhetz/gruvbox
+ *
+ * Test palette: the same semantic tokens as Nord, different colors
+ * and wallpaper. Swapping this file in themes/palette.rasi re-themes
+ * the whole setup.
+ **/
+
+* {
+    bg:            #282828;  /* bg0 */
+    bg-alt:        #3c3836;  /* bg1 */
+    bg-elevated:   #504945;  /* bg2 */
+    bg-muted:      #665c54;  /* bg3 */
+
+    fg:            #ebdbb2;  /* fg1 */
+    fg-alt:        #d5c4a1;  /* fg2 */
+    fg-bright:     #fbf1c7;  /* fg0 */
+    fg-muted:      #a89984;  /* fg4 */
+
+    accent:        #fabd2f;  /* bright yellow */
+    accent-alt:    #8ec07c;  /* bright green */
+    accent-strong: #d65d0e;  /* normal orange — dark selection */
+
+    info:    #83a598;        /* bright blue */
+    stroke:  #504945;        /* bg2 */
+    urgent:  #fb4934;        /* bright red */
+    warning: #fabd2f;        /* bright yellow */
+    success: #b8bb26;        /* bright green */
+
+    /* Wallpaper: one entry per aspect ratio, see palettes/nord.rasi. */
+    wallpaper-tall: url("~/.config/rofi/images/gruvbox_dark.jpg", height);
+    wallpaper-wide: url("~/.config/rofi/images/gruvbox_dark.jpg", width);
+}

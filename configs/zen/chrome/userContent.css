@@ -1,0 +1,18 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Zen Browser — built-in pages palette switch point.
+ *
+ *  Same idea as userChrome.css, for Firefox/Zen about: pages
+ *  (settings, add-ons, config, downloads, …). Ordinary websites
+ *  are not touched.
+ *
+ *  The rofi theme switcher flips this line together with
+ *  userChrome.css. Requires
+ *    toolkit.legacyUserProfileCustomizations.stylesheets = true
+ *  (kept in user.js).
+ * ═══════════════════════════════════════════════════════════════ */
+
+/* @import url("content-palettes/nord.css"); */
+/* @import url("content-palettes/dracula.css"); */
+@import url("content-palettes/everforest-dark.css");
+/* @import url("content-palettes/rose-pine.css"); */
+/* @import url("content-palettes/gruvbox-dark.css"); */

@@ -1,0 +1,35 @@
+# Base toolkit used by bootstrap.sh and by the desktop session.
+# Kernel, firmware and GPU drivers are intentionally not listed:
+# they depend on the machine and must be installed by the user.
+git
+curl
+tar
+xz
+python
+sudo
+gawk
+procps-ng
+
+# Networking
+networkmanager
+network-manager-applet
+wpa_supplicant
+
+# Audio (PipeWire)
+pipewire
+pipewire-pulse
+pipewire-alsa
+pipewire-jack
+wireplumber
+gst-plugin-pipewire
+libpulse
+
+# Bluetooth
+bluez
+bluez-utils
+
+# Portals and authentication prompts
+polkit-kde-agent
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+xdg-utils

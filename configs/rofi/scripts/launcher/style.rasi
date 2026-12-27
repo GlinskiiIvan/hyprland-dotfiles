@@ -1,0 +1,235 @@
+/**
+ * Nord Rofi Launcher
+ *
+ * Layout layer: imports the active palette and the shared base,
+ * then declares only launcher-specific geometry and state colors.
+ **/
+
+@import "../../themes/palette.rasi"
+@import "../../themes/base.rasi"
+
+/*****----- Configuration -----*****/
+configuration {
+    modi:                       "drun,run,filebrowser,window";
+    show-icons:                 true;
+
+    display-drun:               "󰀻  APPS";
+    display-run:                "  RUN";
+    display-filebrowser:        "󰉋  FILES";
+    display-window:             "󰖲  WINDOW";
+
+    drun-display-format:        "{name}";
+    window-format:              "{w} · {c} · {t}";
+}
+
+/*****----- Main Window -----*****/
+window {
+    transparency:               "real";
+    location:                   center;
+    anchor:                     center;
+    fullscreen:                 false;
+    width:                      1000px;
+
+    x-offset:                   0px;
+    y-offset:                   0px;
+
+    enabled:                    true;
+    border:                     1px solid;
+    border-radius:              16px;
+    border-color:               @stroke;
+    cursor:                     "default";
+    background-color:           @bg;
+}
+
+/*****----- Main Box -----*****/
+mainbox {
+    enabled:                    true;
+    spacing:                    0px;
+    margin:                     0px;
+    padding:                    0px;
+    background-color:           transparent;
+    orientation:                horizontal;
+    children:                   [ "imagebox", "listbox" ];
+}
+
+/*****----- Image Box -----*****/
+imagebox {
+    enabled:                    true;
+    padding:                    20px;
+    background-color:           transparent;
+    background-image:           @wallpaper-tall;
+    orientation:                vertical;
+    children:                   [ "inputbar", "message", "dummy", "mode-switcher" ];
+}
+
+dummy {
+    enabled:                    true;
+    expand:                     true;
+    background-color:           transparent;
+}
+
+/*****----- List Box -----*****/
+listbox {
+    enabled:                    true;
+    spacing:                    20px;
+    padding:                    20px;
+    background-color:           transparent;
+    orientation:                vertical;
+    children:                   [ "listview" ];
+}
+
+/*****----- Inputbar -----*****/
+inputbar {
+    enabled:                    true;
+    spacing:                    10px;
+    margin:                     0px;
+    padding:                    14px;
+    border:                     1px solid;
+    border-radius:              10px;
+    border-color:               @stroke;
+    background-color:           @bg-alt;
+
+    children:                   [ "textbox-prompt-colon", "entry" ];
+}
+
+textbox-prompt-colon {
+    enabled:                    true;
+    expand:                     false;
+    str:                        "󰍉";
+    background-color:           transparent;
+    text-color:                 @accent;
+}
+
+entry {
+    enabled:                    true;
+    background-color:           transparent;
+    text-color:                 @fg-bright;
+    cursor:                     text;
+
+    placeholder:                "Search applications...";
+    placeholder-color:          @fg-muted;
+}
+
+/*****----- Mode Switcher -----*****/
+mode-switcher {
+    enabled:                    true;
+    spacing:                    10px;
+    background-color:           transparent;
+    text-color:                 @fg;
+}
+
+button {
+    padding:                    12px 14px;
+    border:                     1px solid;
+    border-radius:              10px;
+    border-color:               @stroke;
+    background-color:           @bg-alt;
+    text-color:                 @fg;
+    cursor:                     pointer;
+}
+
+button selected {
+    background-color:            @accent;
+    border-color:                @accent;
+    text-color:                  @bg;
+}
+
+/*****----- Listview -----*****/
+listview {
+    enabled:                    true;
+    columns:                    1;
+    lines:                      8;
+
+    cycle:                      true;
+    dynamic:                    true;
+    scrollbar:                  false;
+
+    layout:                     vertical;
+    reverse:                    false;
+    fixed-height:               true;
+    fixed-columns:              true;
+
+    spacing:                    10px;
+    margin:                     0px;
+    padding:                    0px;
+
+    cursor:                     "default";
+}
+
+/*****----- Elements -----*****/
+element {
+    enabled:                    true;
+    spacing:                    15px;
+    margin:                     0px;
+    padding:                    10px 12px;
+
+    border:                     1px solid;
+    border-radius:              10px;
+    border-color:               transparent;
+}
+
+element normal.urgent {
+    background-color:            @urgent;
+    text-color:                  @fg-bright;
+}
+
+element normal.active {
+    background-color:            @accent;
+    text-color:                  @bg;
+}
+
+element selected.normal {
+    background-color:            @accent-strong;
+    border-color:                @info;
+    text-color:                  @fg-bright;
+}
+
+element selected.urgent {
+    background-color:            @urgent;
+    border-color:                @urgent;
+    text-color:                  @fg-bright;
+}
+
+element selected.active {
+    background-color:            @accent;
+    border-color:                @accent-alt;
+    text-color:                  @bg;
+}
+
+element-icon {
+    enabled:                    true;
+    size:                       32px;
+}
+
+element-text {
+    enabled:                    true;
+    horizontal-align:           0.0;
+}
+
+/*****----- Message -----*****/
+message {
+    enabled:                    true;
+    margin:                     10px 0px 0px 0px;
+    padding:                    0px;
+}
+
+textbox {
+    enabled:                    true;
+    padding:                    0px;
+
+    font:                       "IBM Plex Mono 11";
+    vertical-align:             0.0;
+    horizontal-align:           0.0;
+
+    markup:                     true;
+}
+
+error-message {
+    enabled:                    true;
+    padding:                    15px;
+    border:                     1px solid;
+    border-radius:              10px;
+    border-color:               @urgent;
+    background-color:           @bg;
+    text-color:                 @fg-bright;
+}

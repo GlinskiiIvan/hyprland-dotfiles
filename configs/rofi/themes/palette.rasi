@@ -1,0 +1,12 @@
+/**
+ * Active palette — the single switch point for the color scheme.
+ *
+ * Every style (themes/nord.rasi and scripts/<name>/style.rasi) imports
+ * this file, so changing the import below re-themes everything at once.
+ **/
+
+// @import "palettes/gruvbox-dark.rasi"
+@import "palettes/everforest-dark.rasi"
+// @import "palettes/nord.rasi"
+// @import "palettes/dracula.rasi"
+// @import "palettes/rose-pine.rasi"

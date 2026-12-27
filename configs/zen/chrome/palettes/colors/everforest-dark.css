@@ -1,0 +1,47 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Everforest Dark (medium) — https://github.com/sainnhe/everforest
+ *
+ *  Semantic palette tokens, matching
+ *  nvim/lua/themes/palettes/everforest-dark.lua token for token:
+ *
+ *    bg         #2d353b   editor / browser content (Normal)
+ *    bg_alt     #343f44   sidebar / panels (NormalFloat, Pmenu)
+ *    bg_elevated #3d484d  hover / borders (CursorLine, FloatBorder)
+ *    bg_muted   #475258   selection (Visual)
+ *    fg         #d3c6aa   body text
+ *    fg_alt     #c9bda3   soft text
+ *    fg_bright  #e6e2cc   emphasis
+ *    fg_muted   #859289   hints / line numbers
+ *    accent     #83c092   primary accent (aqua)
+ *    accent_alt #a7c080   accent variant (green)
+ *    accent_strong #56635f
+ *    info       #7fbbb3   blue
+ *    stroke     #475258   borders / dividers
+ *    urgent     #e67e80
+ *    warning    #dbbc7f
+ *    success    #a7c080
+ * ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --theme-bg: #2d353b;
+  --theme-bg-alt: #343f44;
+  --theme-bg-elevated: #3d484d;
+  --theme-bg-muted: #475258;
+
+  --theme-fg: #d3c6aa;
+  --theme-fg-alt: #c9bda3;
+  --theme-fg-bright: #e6e2cc;
+  --theme-fg-muted: #859289;
+
+  --theme-accent: #83c092;
+  --theme-accent-alt: #a7c080;
+  --theme-accent-strong: #56635f;
+  --theme-info: #7fbbb3;
+  --theme-stroke: #475258;
+  --theme-urgent: #e67e80;
+  --theme-warning: #dbbc7f;
+  --theme-success: #a7c080;
+
+  --theme-font: "MesloLGM Nerd Font Mono", "MesloLGS Nerd Font Mono",
+    "MesloLGM Nerd Font", monospace;
+}

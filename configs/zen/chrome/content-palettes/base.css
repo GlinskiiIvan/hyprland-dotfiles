@@ -1,0 +1,115 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Zen Browser — shared built-in-pages layer (userContent.css).
+ *
+ *  Applies the semantic palette tokens (--theme-bg, --theme-fg, …)
+ *  to Zen/Firefox about: pages. The selected wrapper
+ *  (content-palettes/<name>.css) imports the tokens and this file.
+ * ═══════════════════════════════════════════════════════════════ */
+
+@-moz-document url-prefix("about:preferences"),
+  url-prefix("about:addons"),
+  url-prefix("about:config"),
+  url-prefix("about:downloads"),
+  url-prefix("about:logins"),
+  url-prefix("about:profiles"),
+  url-prefix("about:support"),
+  url-prefix("about:debugging"),
+  url-prefix("about:networking"),
+  url-prefix("about:processes"),
+  url-prefix("about:performance"),
+  url-prefix("about:memory"),
+  url-prefix("about:serviceworkers"),
+  url-prefix("about:crashes"),
+  url-prefix("about:certificate"),
+  url-prefix("about:protections"),
+  url-prefix("about:studies"),
+  url-prefix("about:compat"),
+  url-prefix("about:webrtc"),
+  url-prefix("about:policies"),
+  url-prefix("about:telemetry"),
+  url-prefix("about:unloads"),
+  url-prefix("about:license") {
+  :root {
+    color-scheme: dark !important;
+
+    /* In-content (settings/add-ons) tokens. */
+    --in-content-page-background: var(--theme-bg) !important;
+    --in-content-page-color: var(--theme-fg) !important;
+    --in-content-text-color: var(--theme-fg) !important;
+    --in-content-deemphasized-text: var(--theme-fg-alt) !important;
+    --in-content-box-background: var(--theme-bg-alt) !important;
+    --in-content-box-background-odd: var(--theme-bg) !important;
+    --in-content-box-background-hover: var(--theme-bg-elevated) !important;
+    --in-content-box-border-color: var(--theme-stroke) !important;
+    --in-content-item-hover: var(--theme-bg-elevated) !important;
+    --in-content-item-selected: var(--theme-bg-muted) !important;
+    --in-content-item-selected-text: var(--theme-fg-bright) !important;
+    --in-content-border-color: var(--theme-stroke) !important;
+    --in-content-table-background: var(--theme-bg-alt) !important;
+    --in-content-table-border-dark-color: var(--theme-stroke) !important;
+    --in-content-table-border-color: var(--theme-stroke) !important;
+    --in-content-button-background: var(--theme-bg-alt) !important;
+    --in-content-button-background-hover: var(--theme-bg-elevated) !important;
+    --in-content-button-background-active: var(--theme-bg-muted) !important;
+    --in-content-button-text-color: var(--theme-fg) !important;
+    --in-content-button-text-color-hover: var(--theme-fg-bright) !important;
+    --in-content-focus-outline-color: var(--theme-accent) !important;
+    --in-content-accent-color: var(--theme-accent) !important;
+    --in-content-link-color: var(--theme-accent) !important;
+    --in-content-link-color-hover: var(--theme-accent-alt) !important;
+    --in-content-link-color-active: var(--theme-accent-strong) !important;
+    --in-content-primary-button-background: var(--theme-accent) !important;
+    --in-content-primary-button-background-hover: var(--theme-accent-alt) !important;
+    --in-content-primary-button-background-active: var(--theme-accent-strong) !important;
+    --in-content-primary-button-text-color: var(--theme-bg) !important;
+
+    /* Design tokens shared by in-content pages. */
+    --background-color-canvas: var(--theme-bg) !important;
+    --background-color-box: var(--theme-bg-alt) !important;
+    --card-background-color: var(--theme-bg-alt) !important;
+    --card-border-color: var(--theme-stroke) !important;
+    --panel-background-color: var(--theme-bg-alt) !important;
+    --panel-text-color: var(--theme-fg) !important;
+    --panel-border-color: var(--theme-stroke) !important;
+    --sidebar-background-color: var(--theme-bg-alt) !important;
+    --sidebar-text-color: var(--theme-fg) !important;
+    --text-color: var(--theme-fg) !important;
+    --color-accent-primary: var(--theme-accent) !important;
+    --color-accent-primary-hover: var(--theme-accent-alt) !important;
+    --color-accent-primary-active: var(--theme-accent-strong) !important;
+    --color-accent-primary-selected: var(--theme-accent) !important;
+    --link-color: var(--theme-accent) !important;
+    --link-color-hover: var(--theme-accent-alt) !important;
+    --link-color-active: var(--theme-accent-strong) !important;
+    --focus-outline-color: var(--theme-accent) !important;
+    --toolbar-field-background-color: var(--theme-bg-alt) !important;
+    --toolbar-field-text-color: var(--theme-fg) !important;
+    --toolbar-field-text-color-focus: var(--theme-fg) !important;
+    --toolbar-field-background-color-focus: var(--theme-bg-alt) !important;
+    --toolbar-field-border-color: var(--theme-stroke) !important;
+    --toolbar-field-border-color-focus: var(--theme-accent) !important;
+    --input-background-color: var(--theme-bg-alt) !important;
+    --input-border-color: var(--theme-stroke) !important;
+    --input-text-color: var(--theme-fg) !important;
+    --border-color: var(--theme-stroke) !important;
+    --border-color-interactive: var(--theme-bg-muted) !important;
+    --button-background-color-hover: var(--theme-bg-elevated) !important;
+    --button-background-color-active: var(--theme-bg-muted) !important;
+  }
+
+  html,
+  body {
+    background-color: var(--theme-bg) !important;
+    color: var(--theme-fg) !important;
+  }
+
+  :root,
+  :root * {
+    font-family: var(--theme-font) !important;
+  }
+
+  ::selection {
+    background-color: var(--theme-bg-muted) !important;
+    color: var(--theme-fg-bright) !important;
+  }
+}

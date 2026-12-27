@@ -1,0 +1,8 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Zen Browser — Gruvbox Dark palette for built-in about: pages.
+ *
+ *  Imported from chrome/userContent.css.
+ * ═══════════════════════════════════════════════════════════════ */
+
+@import url("../palettes/colors/gruvbox-dark.css");
+@import url("base.css");

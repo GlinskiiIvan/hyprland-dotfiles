@@ -1,0 +1,9 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Zen Browser — Nord palette.
+ *
+ *  Imported from chrome/userChrome.css. The selected wrapper in
+ *  palettes/ pulls in the palette tokens and the shared UI layer.
+ * ═══════════════════════════════════════════════════════════════ */
+
+@import url("colors/nord.css");
+@import url("base.css");

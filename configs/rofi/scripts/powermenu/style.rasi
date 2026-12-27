@@ -1,0 +1,133 @@
+/**
+ * Rofi Powermenu
+ * Based on Aditya Shakya's (adi1090x) powermenu.
+ *
+ * Layout layer: imports the active palette and the shared base,
+ * then declares only powermenu-specific geometry and state colors.
+ **/
+
+@import "../../themes/palette.rasi"
+@import "../../themes/base.rasi"
+
+/*****----- Configuration -----*****/
+configuration {
+    show-icons:                 false;
+}
+
+/*****----- Global Properties -----*****/
+
+* {
+    /* This menu is deliberately smaller than the rest of the setup. */
+    font: "JetBrains Mono Nerd Font 10";
+}
+
+/*
+USE_BUTTONS=YES
+*/
+
+/*****----- Main Window -----*****/
+window {
+    transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    fullscreen:                  false;
+    width:                       800px;
+    x-offset:                    0px;
+    y-offset:                    0px;
+
+    padding:                     0px;
+    border:                      0px solid;
+    border-radius:               20px;
+    cursor:                      "default";
+}
+
+/*****----- Main Box -----*****/
+mainbox {
+    enabled:                     true;
+    spacing:                     0px;
+    margin:                      0px;
+    padding:                     0px;
+    border:                      0px solid;
+    border-radius:               0px;
+    border-color:                @accent;
+    background-color:            transparent;
+    children:                    [ "inputbar", "listview", "message" ];
+}
+
+/*****----- Inputbar -----*****/
+inputbar {
+    enabled:                     true;
+    spacing:                     0px;
+    padding:                     100px 80px;
+    background-color:            transparent;
+    background-image:            @wallpaper-wide;
+    children:                    [ "textbox-prompt-colon", "dummy","prompt"];
+}
+
+textbox-prompt-colon {
+    enabled:                     true;
+    expand:                      false;
+    str:                         " Powermenu";
+    padding:                     12px;
+    border-radius:               12px;
+    background-color:            @urgent;
+    text-color:                  @bg;
+}
+prompt {
+    enabled:                     true;
+    padding:                     12px;
+    border-radius:               12px;
+    background-color:            @accent-alt;
+    text-color:                  @bg;
+}
+
+/*****----- Listview -----*****/
+listview {
+    enabled:                     true;
+    columns:                     6;
+    lines:                       1;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    fixed-height:                true;
+    fixed-columns:               true;
+    
+    spacing:                     15px;
+    margin:                      15px;
+    cursor:                      "default";
+}
+
+/*****----- Elements -----*****/
+element {
+    enabled:                     true;
+    padding:                     30px 10px;
+    border-radius:               12px;
+    background-color:            @bg-elevated;
+    text-color:                  @fg-bright;
+}
+element-text {
+    font:                        "feather bold 32";
+    horizontal-align:            0.5;
+}
+element selected.normal {
+    background-color:            @accent;
+    text-color:                  @bg;
+}
+
+/*****----- Message -----*****/
+message {
+    enabled:                     true;
+    margin:                      0px;
+    padding:                     15px;
+    border-radius:               0px;
+    background-color:            @bg-elevated;
+    text-color:                  @fg-bright;
+}
+textbox {
+    background-color:            inherit;
+    text-color:                  inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+}

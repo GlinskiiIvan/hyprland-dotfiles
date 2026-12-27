@@ -1,0 +1,101 @@
+/**
+ * Rofi + Waybar + Kitty + Hyprland + Hyprlock + Neovim + Dolphin + Zen + SDDM theme switcher — cover gallery.
+ *
+ * Uses the active palette for its own colors; each card shows the
+ * wallpaper of the palette it will activate.
+ **/
+
+@import "../../themes/palette.rasi"
+@import "../../themes/base.rasi"
+
+configuration {
+    show-icons: true;
+}
+
+* {
+    margin:  0px;
+    padding: 0px;
+    spacing: 0px;
+    background-color: transparent;
+    text-color:       @fg;
+    accent-color:     @accent;
+}
+
+window {
+    width:            840px;
+    location:         center;
+    anchor:           center;
+    border:           1px solid;
+    border-color:     @stroke;
+    border-radius:    18px;
+    background-color: @bg;
+}
+
+mainbox {
+    padding:   18px;
+    spacing:   14px;
+    children:  [ "message", "listview" ];
+}
+
+message {
+    margin:  0px;
+    padding: 0px 4px;
+}
+
+textbox {
+    font:        "IBM Plex Mono 12";
+    text-color:  @fg-muted;
+    markup:      true;
+}
+
+inputbar {
+    enabled: false;
+}
+
+listview {
+    columns:          2;
+    lines:            3;
+    fixed-height:     true;
+    fixed-columns:    true;
+    cycle:            true;
+    dynamic:          true;
+    scrollbar:        false;
+
+    spacing:          14px;
+    padding:          0px;
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element {
+    orientation:      horizontal;
+    spacing:          12px;
+    padding:          10px;
+
+    border:           1px solid;
+    border-color:     @stroke;
+    border-radius:    14px;
+    background-color: @bg-alt;
+    text-color:       @fg;
+    cursor:           pointer;
+}
+
+element selected.normal {
+    background-color: @bg-elevated;
+    border-color:     @accent;
+    text-color:       @fg-bright;
+}
+
+element-icon {
+    size:              160px;
+    vertical-align:    0.5;
+    background-color:  @bg-elevated;
+    border-radius:     10px;
+}
+
+element-text {
+    font:              "IBM Plex Mono 13";
+    vertical-align:    0.5;
+    horizontal-align:  0.0;
+    text-color:        inherit;
+}

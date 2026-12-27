@@ -1,0 +1,22 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Zen Browser — palette switch point.
+ *
+ *  Every scheme is a complete color layer in palettes/<name>.css.
+ *  Keep exactly one @import active here; the rofi theme switcher
+ *  (rofi/scripts/theme-switcher/mode.sh) flips this line together
+ *  with the other apps.
+ *
+ *  Zen reads userChrome.css only at startup, so a palette change
+ *  applies after the browser is restarted.
+ *
+ *  Requires
+ *    toolkit.legacyUserProfileCustomizations.stylesheets = true
+ *  in prefs.js. chrome/zen-themes.css belongs to Zen Mods and is
+ *  generated — never edit it for colors.
+ * ═══════════════════════════════════════════════════════════════ */
+
+/* @import url("palettes/nord.css"); */
+/* @import url("palettes/dracula.css"); */
+@import url("palettes/everforest-dark.css");
+/* @import url("palettes/rose-pine.css"); */
+/* @import url("palettes/gruvbox-dark.css"); */

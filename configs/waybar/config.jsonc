@@ -1,0 +1,163 @@
+// Waybar — Nord minimal, Hyprland + PipeWire
+// Документация по каждому модулю: man 5 waybar-<module>
+// Проверить конфиг: waybar -c ~/.config/waybar/config.jsonc -l trace
+{
+    "layer": "top",
+    "position": "top",
+    "height": 40,
+    "spacing": 4,
+    "reload_style_on_change": true,
+
+    // ── Палитра часов/календаря ──────────────────────────────────
+    // Держать в паре с активным @import в style.css.
+    "include": ["modules/clock.everforest-dark.jsonc"],
+
+    // ── Раскладка ────────────────────────────────────────────────
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/language",
+        "keyboard-state",
+        "hyprland/submap",
+        "hyprland/window"
+    ],
+
+    "modules-center": [
+        "clock"
+    ],
+
+    "modules-right": [
+        "mpris",
+        "bluetooth",
+        "network",
+        "wireplumber",
+        "wireplumber#microphone",
+        "tray"
+    ],
+
+    // ── Hyprland: воркспейсы ─────────────────────────────────────
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate",
+        "on-click-right": "close",
+        "enable-bar-scroll": true,
+        "all-outputs": false
+        // Если захочешь всегда видеть пустые воркспейсы 1–5:
+        // 1) в hyprland.lua объяви их persistent (workspace = 1, persistent:true и т.д.)
+        // 2) сюда добавь: "persistent-workspaces": { "*": 5 }
+    },
+
+    // ── Hyprland: раскладка ──────────────────────────────────────
+    "hyprland/language": {
+        "format": "{}",
+        "format-en": "EN",
+        "format-us": "EN",
+        "format-ru": "RU",
+        "tooltip": true,
+        "tooltip-format": "{long}"
+    },
+
+    // ── CapsLock ─────────────────────────────────────────────────
+    "keyboard-state": {
+        "capslock": true,
+        "numlock": false,
+        "scrolllock": false,
+        "format": "{name} {icon}",
+        "format-icons": {
+            "locked": "",
+            "unlocked": ""
+        }
+    },
+
+    // ── Hyprland: сабмап (режимы resize и т.п.) ──────────────────
+    "hyprland/submap": {
+        "format": " {}",
+        "max-length": 20,
+        "tooltip": false
+    },
+
+    // ── Hyprland: заголовок активного окна ───────────────────────
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 50,
+        "separate-outputs": true
+    },
+
+    // ── Часы + календарь ─────────────────────────────────────────
+    // Блок живёт в modules/clock.<палитра>.jsonc и подключается через
+    // "include" в начале файла: цвета ячеек календаря — это Pango-разметка,
+    // а не CSS, поэтому они обязаны быть рядом с форматами календаря.
+
+    // ── MPRIS (появляется только когда играет музыка) ────────────
+    "mpris": {
+        "format": "{dynamic}",
+        "format-paused": " {dynamic}",
+        "format-stopped": "",
+        "max-length": 40,
+        "tooltip-format": "{player} [{status}]\n{album}\n{artist} — {title}\n{position} / {length}",
+        "on-click": "play-pause",
+        "on-click-right": "next",
+        "on-scroll-up": "next",
+        "on-scroll-down": "previous"
+    },
+
+
+
+
+    // ── Bluetooth ────────────────────────────────────────────────
+    "bluetooth": {
+        "format": "󰂯",
+        "format-on": "󰂯",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱 {device_alias}",
+        "format-connected-battery": "󰂱 {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}",
+        "tooltip-format-connected": "{controller_alias}\n\n{num_connections} подключено\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "  {device_alias}",
+        "tooltip-format-enumerate-connected-battery": "  {device_alias}  {device_battery_percentage}%",
+        "on-click": "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/bluetooth/main.sh"
+    },
+
+    // ── Сеть ─────────────────────────────────────────────────────
+    "network": {
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-wifi": "󰤨 {essid}",
+        "format-disconnected": "󰈂",
+        "tooltip-format": "{ifname}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}\nGW {gwaddr}",
+        "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}/{cidr}",
+        "tooltip-format-disconnected": "Нет соединения",
+        "on-click": "nm-connection-editor"
+    },
+
+    // ── Звук (PipeWire) ──────────────────────────────────────────
+    "wireplumber": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰖁 muted",
+        "format-bluetooth": "󰂯 {volume}%",
+        "format-icons": ["󰕿", "󰖀", "󰕾"],
+        "tooltip-format": "{node_name}\n{volume}%",
+        "scroll-step": 5,
+        "on-click": "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/audio/main.sh output",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    // ── Микрофон ─────────────────────────────────────────────────
+    "wireplumber#microphone": {
+        "node-type": "Audio/Source",
+        "format": "󰍬 {volume}%",
+        "format-muted": "󰍭 muted",
+        "tooltip-format": "{node_name}\n{volume}%",
+        "scroll-step": 5,
+        "on-click": "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/audio/main.sh input",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+    },
+
+    // ── Трей ─────────────────────────────────────────────────────
+    "tray": {
+        "icon-size": 18,
+        "spacing": 6,
+        "show-passive-items": true
+    }
+}

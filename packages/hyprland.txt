@@ -1,0 +1,20 @@
+hyprland
+hyprlock
+uwsm
+waybar
+rofi
+kitty
+dunst
+brightnessctl
+playerctl
+libnotify
+
+# Qt/KDE applications and theming
+dolphin
+qt6ct
+qt6-wayland
+qt6-svg
+qt6-5compat
+
+# Display manager
+sddm

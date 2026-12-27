@@ -1,0 +1,47 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Nord — https://www.nordtheme.com/
+ *
+ *  Semantic palette tokens, matching
+ *  nvim/lua/themes/palettes/nord.lua token for token:
+ *
+ *    bg         #2e3440   editor / browser content (Normal)
+ *    bg_alt     #3b4252   sidebar / panels (NormalFloat, Pmenu)
+ *    bg_elevated #434c5e  hover / borders (CursorLine, FloatBorder)
+ *    bg_muted   #4c566a   selection (Visual)
+ *    fg         #d8dee9   body text
+ *    fg_alt     #e5e9f0   soft text
+ *    fg_bright  #eceff4   emphasis
+ *    fg_muted   #4c566a   hints / line numbers
+ *    accent     #88c0d0   primary accent (Directory, titles)
+ *    accent_alt #8fbcbb   accent variant
+ *    accent_strong #5e81ac
+ *    info       #81a1c1
+ *    stroke     #434c5e   borders / dividers
+ *    urgent     #bf616a
+ *    warning    #ebcb8b
+ *    success    #a3be8c
+ * ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --theme-bg: #2e3440;
+  --theme-bg-alt: #3b4252;
+  --theme-bg-elevated: #434c5e;
+  --theme-bg-muted: #4c566a;
+
+  --theme-fg: #d8dee9;
+  --theme-fg-alt: #e5e9f0;
+  --theme-fg-bright: #eceff4;
+  --theme-fg-muted: #4c566a;
+
+  --theme-accent: #88c0d0;
+  --theme-accent-alt: #8fbcbb;
+  --theme-accent-strong: #5e81ac;
+  --theme-info: #81a1c1;
+  --theme-stroke: #434c5e;
+  --theme-urgent: #bf616a;
+  --theme-warning: #ebcb8b;
+  --theme-success: #a3be8c;
+
+  --theme-font: "MesloLGM Nerd Font Mono", "MesloLGS Nerd Font Mono",
+    "MesloLGM Nerd Font", monospace;
+}

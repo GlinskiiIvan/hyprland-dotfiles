@@ -1,0 +1,76 @@
+/**
+ * Nord — default rofi theme (vertical, 480px).
+ *
+ * Loaded by `@theme "nord"` from config.rasi.
+ * Layers: palette → base → layout (this file).
+ *
+ * The layout intentionally stays minimal: it is the fallback used when
+ * no script-specific theme is passed.
+ **/
+
+@import "palette.rasi"
+@import "base.rasi"
+
+/* ------------------------------------------------------------------ */
+/* Global reset — edge-to-edge, zero-gap widgets                       */
+/* ------------------------------------------------------------------ */
+* {
+    margin:  0px;
+    padding: 0px;
+    spacing: 0px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Window                                                              */
+/* ------------------------------------------------------------------ */
+window {
+    location: center;
+    width:    480px;
+    border:   1px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Input                                                               */
+/* ------------------------------------------------------------------ */
+inputbar {
+    padding:  0.5em 0.75em;
+    spacing:  0.75em;
+    children: [ prompt, entry ];
+}
+
+prompt, entry, element-icon {
+    vertical-align: 0.5;
+}
+
+prompt {
+    text-color: @accent;
+}
+
+textbox {
+    font: "IBM Plex Mono 11";
+}
+
+/* ------------------------------------------------------------------ */
+/* List                                                                */
+/* ------------------------------------------------------------------ */
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: false;
+}
+
+element {
+    padding: 0.75em;
+    spacing: 0.75em;
+}
+
+element normal urgent    { text-color: @warning; }
+element normal active    { text-color: @accent; }
+element alternate active { text-color: @accent; }
+
+element selected         { text-color: @bg; }
+element selected normal  { background-color: @accent; }
+element selected urgent  { background-color: @warning; }
+element selected active  { background-color: @accent; }
+
+element-icon { size: 1.5em; }

@@ -1,0 +1,32 @@
+/**
+ * Dracula — https://draculatheme.com/
+ *
+ * Test palette: the same semantic tokens as Nord, Gruvbox and
+ * Everforest, plus its own wallpaper.
+ **/
+
+* {
+    bg:            #282a36;  /* background */
+    bg-alt:        #44475a;  /* current line */
+    bg-elevated:   #4d5066;  /* raised surface */
+    bg-muted:      #6272a4;  /* comment */
+
+    fg:            #f8f8f2;  /* foreground */
+    fg-alt:        #e2e2dc;  /* dimmed foreground */
+    fg-bright:     #ffffff;  /* bright white */
+    fg-muted:      #6272a4;  /* comment */
+
+    accent:        #bd93f9;  /* purple */
+    accent-alt:    #50fa7b;  /* green */
+    accent-strong: #6272a4;  /* comment — dark selection */
+
+    info:    #bd93f9;        /* purple */
+    stroke:  #4d5066;        /* raised surface */
+    urgent:  #ff5555;        /* red */
+    warning: #f1fa8c;        /* yellow */
+    success: #50fa7b;        /* green */
+
+    /* Wallpaper: one entry per aspect ratio, see palettes/nord.rasi. */
+    wallpaper-tall: url("~/.config/rofi/images/dracula-1600.png", height);
+    wallpaper-wide: url("~/.config/rofi/images/dracula-1600.png", width);
+}

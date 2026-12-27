@@ -1,0 +1,58 @@
+/**
+ * Nord palette — https://www.nordtheme.com/
+ *
+ * Colors and wallpaper layer: raw palette, semantic tokens and the
+ * background image. Widgets and layout never belong here.
+ *
+ * Consumers import themes/palette.rasi (the active palette switch),
+ * not this file directly.
+ **/
+
+* {
+    /* Raw palette ------------------------------------------------ */
+    nord0:  #2e3440;
+    nord1:  #3b4252;
+    nord2:  #434c5e;
+    nord3:  #4c566a;
+
+    nord4:  #d8dee9;
+    nord5:  #e5e9f0;
+    nord6:  #eceff4;
+
+    nord7:  #8fbcbb;
+    nord8:  #88c0d0;
+    nord9:  #81a1c1;
+    nord10: #5e81ac;
+
+    nord11: #bf616a;
+    nord12: #d08770;
+    nord13: #ebcb8b;
+    nord14: #a3be8c;
+    nord15: #b48ead;
+
+    /* Semantic tokens — use these in base/layout layers ---------- */
+    bg:            @nord0;  /* window background */
+    bg-alt:        @nord1;  /* secondary surface */
+    bg-elevated:   @nord2;  /* raised surface: cards, selected rows */
+    bg-muted:      @nord3;  /* muted surface */
+
+    fg:            @nord4;  /* body text */
+    fg-alt:        @nord5;  /* soft text */
+    fg-bright:     @nord6;  /* emphasized text */
+    fg-muted:      @nord3;  /* placeholders, hints */
+
+    accent:        @nord8;  /* primary accent */
+    accent-alt:    @nord7;  /* accent variant */
+    accent-strong: @nord10; /* deep accent / selection */
+
+    info:    @nord9;
+    stroke:  @nord2;        /* borders, dividers, outlines */
+    urgent:  @nord11;
+    warning: @nord13;
+    success: @nord14;
+
+    /* Wallpaper: rofi keeps the fit mode inside url(), so the same
+       file is listed once per aspect ratio. */
+    wallpaper-tall: url("~/.config/rofi/images/nord_1.jpg", height);
+    wallpaper-wide: url("~/.config/rofi/images/nord_1.jpg", width);
+}

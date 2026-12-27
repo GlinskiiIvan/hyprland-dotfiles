@@ -1,0 +1,47 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Gruvbox Dark — https://github.com/morhetz/gruvbox
+ *
+ *  Semantic palette tokens, matching
+ *  nvim/lua/themes/palettes/gruvbox-dark.lua token for token:
+ *
+ *    bg         #282828   editor / browser content (Normal)
+ *    bg_alt     #3c3836   sidebar / panels (NormalFloat, Pmenu)
+ *    bg_elevated #504945  hover / borders (CursorLine, FloatBorder)
+ *    bg_muted   #665c54   selection (Visual)
+ *    fg         #ebdbb2   body text
+ *    fg_alt     #d5c4a1   soft text
+ *    fg_bright  #fbf1c7   emphasis
+ *    fg_muted   #a89984   hints / line numbers
+ *    accent     #fabd2f   primary accent (yellow_bright)
+ *    accent_alt #8ec07c   accent variant (aqua_bright)
+ *    accent_strong #d65d0e
+ *    info       #83a598   blue_bright
+ *    stroke     #504945   borders / dividers
+ *    urgent     #fb4934
+ *    warning    #fabd2f
+ *    success    #b8bb26
+ * ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --theme-bg: #282828;
+  --theme-bg-alt: #3c3836;
+  --theme-bg-elevated: #504945;
+  --theme-bg-muted: #665c54;
+
+  --theme-fg: #ebdbb2;
+  --theme-fg-alt: #d5c4a1;
+  --theme-fg-bright: #fbf1c7;
+  --theme-fg-muted: #a89984;
+
+  --theme-accent: #fabd2f;
+  --theme-accent-alt: #8ec07c;
+  --theme-accent-strong: #d65d0e;
+  --theme-info: #83a598;
+  --theme-stroke: #504945;
+  --theme-urgent: #fb4934;
+  --theme-warning: #fabd2f;
+  --theme-success: #b8bb26;
+
+  --theme-font: "MesloLGM Nerd Font Mono", "MesloLGS Nerd Font Mono",
+    "MesloLGM Nerd Font", monospace;
+}

@@ -1,0 +1,8 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Zen Browser — Rosé Pine palette for built-in about: pages.
+ *
+ *  Imported from chrome/userContent.css.
+ * ═══════════════════════════════════════════════════════════════ */
+
+@import url("../palettes/colors/rose-pine.css");
+@import url("base.css");

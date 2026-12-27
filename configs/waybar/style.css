@@ -1,0 +1,25 @@
+/**
+ * Waybar stylesheet — entry point and the single palette switch.
+ *
+ * Layers, in order:
+ *   1. palette  palettes/<scheme>.css  (colors only)
+ *   2. base     styles/base.css        (typography, islands, modules, states)
+ *
+ * Imports are deliberately kept one level deep: waybar scans this very
+ * file for @import lines (to power reload_style_on_change) and resolves
+ * them relative to ~/.config/waybar/, so nested imports would silently
+ * drop out of the watch list.
+ *
+ * Hex colors appear only in the palette files under palettes/;
+ * everywhere else use semantic tokens (@bg, @surface, @accent, @urgent).
+ **/
+
+/* ── Palette: uncomment exactly one ─────────────────────────── */
+/* @import url("palettes/gruvbox-dark.css"); */
+@import url("palettes/everforest-dark.css");
+/* @import url("palettes/nord.css"); */
+/* @import url("palettes/dracula.css"); */
+/* @import url("palettes/rose-pine.css"); */
+
+/* ── Base layer ─────────────────────────────────────────────── */
+@import url("styles/base.css");

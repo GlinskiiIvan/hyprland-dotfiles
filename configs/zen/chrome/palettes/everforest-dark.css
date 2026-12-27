@@ -1,0 +1,9 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Zen Browser — Everforest Dark palette.
+ *
+ *  Imported from chrome/userChrome.css. The selected wrapper in
+ *  palettes/ pulls in the palette tokens and the shared UI layer.
+ * ═══════════════════════════════════════════════════════════════ */
+
+@import url("colors/everforest-dark.css");
+@import url("base.css");

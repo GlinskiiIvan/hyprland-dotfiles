@@ -1,0 +1,32 @@
+/**
+ * Everforest Dark — https://github.com/sainnhe/everforest
+ *
+ * Test palette: the same semantic tokens as Nord and Gruvbox plus
+ * its own wallpaper, so it can be dropped in via themes/palette.rasi.
+ **/
+
+* {
+    bg:            #2d353b;  /* bg0 */
+    bg-alt:        #343f44;  /* bg1 */
+    bg-elevated:   #3d484d;  /* bg2 */
+    bg-muted:      #475258;  /* bg3 */
+
+    fg:            #d3c6aa;  /* fg */
+    fg-alt:        #c9bda3;  /* dimmed fg */
+    fg-bright:     #e6e2cc;  /* bright cream */
+    fg-muted:      #859289;  /* grey1 */
+
+    accent:        #83c092;  /* aqua */
+    accent-alt:    #a7c080;  /* green */
+    accent-strong: #56635f;  /* bg5 — dark selection */
+
+    info:    #7fbbb3;        /* blue */
+    stroke:  #475258;        /* bg3 */
+    urgent:  #e67e80;        /* red */
+    warning: #dbbc7f;        /* yellow */
+    success: #a7c080;        /* green */
+
+    /* Wallpaper: one entry per aspect ratio, see palettes/nord.rasi. */
+    wallpaper-tall: url("~/.config/rofi/images/everforest-dark.jpg", height);
+    wallpaper-wide: url("~/.config/rofi/images/everforest-dark.jpg", width);
+}
