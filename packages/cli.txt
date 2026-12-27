@@ -1,0 +1,8 @@
+# Command-line tools for working with code.
+lsd
+bat
+lazygit
+
+# lazyDocker needs a Docker-compatible daemon. Docker itself is not
+# installed here; install and enable docker separately if you need it.
+lazydocker

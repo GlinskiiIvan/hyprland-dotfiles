@@ -1,0 +1,4 @@
+# Packages that exist only in the AUR. bootstrap.sh builds them with
+# makepkg using the base-devel packages; AUR build dependencies are not
+# resolved automatically.
+lazysql-bin

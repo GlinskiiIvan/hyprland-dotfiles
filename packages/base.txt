@@ -9,6 +9,7 @@ python
 sudo
 gawk
 procps-ng
+base-devel
 
 # Networking
 networkmanager

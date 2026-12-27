@@ -25,7 +25,8 @@ cd ~/dotfiles
 
 Установщик:
 
-1. Ставит пакеты из `packages/*.txt`.
+1. Ставит пакеты из `packages/*.txt`, затем собирает AUR-пакеты из
+   `packages/aur.txt` через `makepkg`.
 2. Переносит существующие `~/.config/*` в
    `~/.dotfiles-backup-<дата-время>`, затем создаёт симлинки на этот
    репозиторий.
@@ -49,15 +50,16 @@ cd ~/dotfiles
 ```bash
 ./bootstrap.sh --dry-run
 ./bootstrap.sh --only packages
+./bootstrap.sh --only packages,aur
 ./bootstrap.sh --only link,zen,theme
-./bootstrap.sh --skip packages,zen
+./bootstrap.sh --skip packages,aur,zen
 ./bootstrap.sh --theme dracula
 ./bootstrap.sh --no-upgrade
 ./bootstrap.sh --no-chsh
 ./bootstrap.sh --help
 ```
 
-Шаги по умолчанию: `packages link shell zen sddm services theme`.
+Шаги по умолчанию: `packages aur link shell zen sddm services theme`.
 
 - `--dry-run` только показывает команды.
 - `--only` и `--skip` принимают список шагов через запятую.
@@ -144,11 +146,23 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 - `hyprland.txt` — Hyprland, Waybar, rofi, Kitty, SDDM, Qt/KDE-темизация;
 - `fonts.txt` — Open Sans и MesloLGS Nerd Font;
 - `apps.txt` — Neovim, zsh и runtime-зависимости Zen Browser.
+- `cli.txt` — lsd, bat, lazygit, lazydocker;
+- `aur.txt` — пакеты, которых нет в официальных репозиториях
+  (`lazysql-bin`).
+
+На Arch пакет `bat` устанавливает команду `bat` (в Debian её называют
+`batcat`; при желании можно добавить `alias batcat='bat'`). Для
+`lazydocker` нужен Docker или совместимый daemon — сам Docker в стартер не
+входит, его нужно поставить и включить отдельно.
+
+AUR-пакеты собираются из их AUR git-репозиториев через `makepkg -si`.
+`base-devel` уже входит в `base.txt`. Зависимости AUR-пакетов, которых нет
+в списках, `makepkg` автоматически не доустанавливает.
 
 Изменить состав можно в этих файлах, затем:
 
 ```bash
-./bootstrap.sh --only packages
+./bootstrap.sh --only packages,aur
 ```
 
 ## Обновление конфигов
@@ -162,7 +176,7 @@ git pull --ff-only
 Новые пакеты и SDDM-тему при необходимости обновляют отдельными шагами:
 
 ```bash
-./bootstrap.sh --only packages,sddm,theme
+./bootstrap.sh --only packages,aur,sddm,theme
 ```
 
 ## Бэкапы

@@ -26,7 +26,7 @@ only_spec=""
 skip_spec=""
 backup_used=0
 
-all_steps=(packages link shell zen sddm services theme)
+all_steps=(packages aur link shell zen sddm services theme)
 steps=()
 
 log()  { printf '[dotfiles] %s\n' "$*"; }
@@ -40,6 +40,7 @@ Usage: ./bootstrap.sh [options]
 Installs the packages and links the configuration from this repository.
 The default order is:
   packages  install package lists with pacman
+  aur       build AUR-only packages from packages/aur.txt with makepkg
   link      create ~/.config symlinks, shell files and Zen wrapper
   shell     install Oh My Zsh, plugins and powerlevel10k; offer chsh
   zen       install Zen Browser tarball and attach its theme
@@ -206,6 +207,7 @@ install_packages() {
   package_files=("$repo_dir"/packages/*.txt)
   ((${#package_files[@]})) || die "no package lists found"
   for file in "${package_files[@]}"; do
+    [[ "$(basename "$file")" == "aur.txt" ]] && continue
     while IFS= read -r line || [[ -n "$line" ]]; do
       line="${line%%#*}"
       line="${line#"${line%%[![:space:]]*}"}"
@@ -232,6 +234,47 @@ install_packages() {
   else
     run sudo pacman -S --needed "${packages[@]}"
   fi
+}
+
+# ── AUR ───────────────────────────────────────────────────────────────────
+install_aur() {
+  local aur_file="$repo_dir/packages/aur.txt" line package tmp
+  local -a entries=()
+
+  [[ -f "$aur_file" ]] || return 0
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    line="${line%%#*}"
+    line="${line#"${line%%[![:space:]]*}"}"
+    line="${line%"${line##*[![:space:]]}"}"
+    [[ -n "$line" ]] && entries+=("$line")
+  done < "$aur_file"
+  ((${#entries[@]})) || return 0
+
+  command -v git >/dev/null 2>&1 || die "git is required to fetch AUR packages"
+  command -v makepkg >/dev/null 2>&1 \
+    || die "makepkg is required for AUR packages; install base-devel first"
+
+  for package in "${entries[@]}"; do
+    if pacman -Q "$package" >/dev/null 2>&1; then
+      log "AUR package already installed: $package"
+      continue
+    fi
+    log "building AUR package: $package"
+    if ((dry_run)); then
+      log "[dry-run] git clone https://aur.archlinux.org/${package}.git; makepkg -si --noconfirm"
+      continue
+    fi
+    tmp="$(mktemp -d)"
+    if ! git clone --depth=1 "https://aur.archlinux.org/${package}.git" "$tmp/$package"; then
+      rm -rf "$tmp"
+      die "could not fetch AUR package: $package"
+    fi
+    if ! (cd "$tmp/$package" && makepkg -si --noconfirm); then
+      rm -rf "$tmp"
+      die "could not build AUR package: $package"
+    fi
+    rm -rf "$tmp"
+  done
 }
 
 # ── configuration links ───────────────────────────────────────────────────
@@ -527,6 +570,7 @@ log "steps: ${steps[*]}"
 for step in "${steps[@]}"; do
   case "$step" in
     packages) install_packages ;;
+    aur)      install_aur ;;
     link)     install_links ;;
     shell)    install_shell ;;
     zen)      install_zen ;;
