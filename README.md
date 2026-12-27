@@ -38,8 +38,8 @@ cd ~/dotfiles
    `user.js`.
 5. Копирует SDDM-тему в `/usr/share/sddm/themes/brodyga-nord` и выбирает
    её в `/etc/sddm.conf.d/20-theme.conf`.
-6. Включает `NetworkManager`, `bluetooth` и `sddm`, выставляет
-   `graphical.target`.
+6. Включает `NetworkManager`, `bluetooth`, `sddm` и Docker
+   (`docker.service`, `docker.socket`), выставляет `graphical.target`.
 7. Применяет выбранную палитру ко всем приложениям.
 
 Повторный запуск идемпотентен. Уже установленные пакеты пропускаются,
@@ -147,13 +147,22 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 - `fonts.txt` — Open Sans и MesloLGS Nerd Font;
 - `apps.txt` — Neovim, zsh и runtime-зависимости Zen Browser.
 - `cli.txt` — lsd, bat, lazygit, lazydocker;
+- `docker.txt` — Docker Engine, `docker-compose` и `docker-buildx`;
 - `aur.txt` — пакеты, которых нет в официальных репозиториях
   (`lazysql-bin`).
 
 На Arch пакет `bat` устанавливает команду `bat` (в Debian её называют
 `batcat`; при желании можно добавить `alias batcat='bat'`). Для
-`lazydocker` нужен Docker или совместимый daemon — сам Docker в стартер не
-входит, его нужно поставить и включить отдельно.
+`lazydocker` использует Docker из `docker.txt`. Шаг `services` включает
+`docker.service` и `docker.socket`. Чтобы запускать Docker и `lazydocker`
+без `sudo`, нужно добавить пользователя в группу `docker` и перелогиниться:
+
+```bash
+sudo usermod -aG docker "$USER"
+```
+
+Учти: членство в группе `docker` даёт фактически root-эквивалентный доступ
+к системе, поэтому установщик не добавляет туда пользователя автоматически.
 
 AUR-пакеты собираются из их AUR git-репозиториев через `makepkg -si`.
 `base-devel` уже входит в `base.txt`. Зависимости AUR-пакетов, которых нет

@@ -1,0 +1,4 @@
+# Docker Engine and CLI plugins. lazyDocker uses the same daemon.
+docker
+docker-compose
+docker-buildx

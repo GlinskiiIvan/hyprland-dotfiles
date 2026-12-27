@@ -45,7 +45,7 @@ The default order is:
   shell     install Oh My Zsh, plugins and powerlevel10k; offer chsh
   zen       install Zen Browser tarball and attach its theme
   sddm      install the SDDM theme and select it
-  services  enable NetworkManager, Bluetooth and SDDM
+  services  enable NetworkManager, Bluetooth, SDDM and Docker
   theme     apply the active palette to all applications
 
 Options:
@@ -514,7 +514,7 @@ install_sddm() {
 enable_services() {
   local dm
   command -v systemctl >/dev/null 2>&1 || {
-    warn "systemctl not found; enable NetworkManager, bluetooth and sddm manually"
+    warn "systemctl not found; enable NetworkManager, bluetooth, sddm and docker manually"
     return 0
   }
   [[ -d /run/systemd/system ]] || {
@@ -526,7 +526,8 @@ enable_services() {
       warn "${dm}.service is enabled and may conflict with sddm"
     fi
   done
-  run sudo systemctl enable NetworkManager.service bluetooth.service sddm.service
+  run sudo systemctl enable NetworkManager.service bluetooth.service sddm.service \
+    docker.service docker.socket
   run sudo systemctl set-default graphical.target
 }
 
