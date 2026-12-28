@@ -1,0 +1,4 @@
+# Server packages. bootstrap.sh does not enable or start these services.
+postgresql
+samba
+valkey

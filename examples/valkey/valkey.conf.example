@@ -1,0 +1,25 @@
+# Local-only Valkey settings for reference.
+#
+# The valkey package already provides /etc/valkey/valkey.conf with complete
+# defaults. Merge the settings you need into that file instead of replacing
+# it blindly. The service is not enabled by bootstrap.sh:
+#
+#   sudo systemctl enable --now valkey.service
+#
+# Default endpoint: 127.0.0.1:6379
+
+bind 127.0.0.1 -::1
+protected-mode yes
+port 6379
+
+# Optional password. For multiple users prefer ACLs (see valkey.conf(5)).
+# requirepass change-me
+
+# Optional RDB persistence. Omitting all save lines disables snapshots.
+# save 900 1
+# save 300 10
+# save 60 10000
+
+# Optional memory limit.
+# maxmemory 256mb
+# maxmemory-policy allkeys-lru

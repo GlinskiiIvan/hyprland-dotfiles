@@ -27,7 +27,7 @@ only_spec=""
 skip_spec=""
 backup_used=0
 
-all_steps=(packages aur link shell zen sddm services theme)
+all_steps=(packages aur postgres-init link shell zen sddm services theme)
 steps=()
 
 log()  { printf '[dotfiles] %s\n' "$*"; }
@@ -42,6 +42,7 @@ Installs the packages and links the configuration from this repository.
 The default order is:
   packages  install package lists with pacman
   aur       build AUR-only packages from packages/aur.txt with makepkg
+  postgres-init  initialize the PostgreSQL cluster; the service stays disabled
   link      create ~/.config symlinks, shell files and Zen wrapper
   shell     install Oh My Zsh, plugins and powerlevel10k; offer chsh
   zen       install Zen Browser tarball and attach its theme
@@ -278,6 +279,32 @@ install_aur() {
     fi
     rm -rf "$tmp"
   done
+}
+
+# ── PostgreSQL initialization ─────────────────────────────────────────────
+init_postgres_cluster() {
+  local pgdata=/var/lib/postgres/data
+
+  if ! command -v initdb >/dev/null 2>&1; then
+    warn "postgresql is not installed; skipping PostgreSQL cluster initialization"
+    return 0
+  fi
+  if [[ -s "$pgdata/PG_VERSION" ]]; then
+    log "PostgreSQL cluster already initialized"
+    return 0
+  fi
+  if [[ -d "$pgdata" && -n "$(ls -A "$pgdata" 2>/dev/null)" ]]; then
+    warn "PostgreSQL data directory is not empty; leaving it untouched"
+    return 0
+  fi
+
+  log "initializing PostgreSQL cluster (service remains disabled)"
+  run sudo -iu postgres initdb -D "$pgdata" \
+    --locale=C.UTF-8 --encoding=UTF8 \
+    --auth-local=trust --auth-host=trust
+  if ((!dry_run)); then
+    log "PostgreSQL initialized; enable later with: sudo systemctl enable --now postgresql.service"
+  fi
 }
 
 # ── configuration links ───────────────────────────────────────────────────
@@ -588,6 +615,7 @@ for step in "${steps[@]}"; do
   case "$step" in
     packages) install_packages ;;
     aur)      install_aur ;;
+    postgres-init) init_postgres_cluster ;;
     link)     install_links ;;
     shell)    install_shell ;;
     zen)      install_zen ;;

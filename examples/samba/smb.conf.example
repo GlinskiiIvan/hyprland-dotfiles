@@ -1,0 +1,40 @@
+# Example Samba standalone configuration.
+#
+# Copy to /etc/samba/smb.conf, create a Samba user, then enable the service:
+#
+#   sudo cp ~/dotfiles/examples/samba/smb.conf.example /etc/samba/smb.conf
+#   sudo smbpasswd -a "$USER"
+#   sudo testparm -s
+#   sudo systemctl enable --now smb.service
+#
+# nmb.service is only needed for legacy NetBIOS name browsing.
+# There are no active shares in this example; uncomment and adapt the
+# [share] block after deciding the path and permissions.
+
+[global]
+    workgroup = WORKGROUP
+    server string = %h server (Samba, Arch Linux)
+    server role = standalone server
+    security = user
+    map to guest = never
+    usershare allow guests = no
+    load printers = no
+    printing = bsd
+    printcap name = /dev/null
+    disable spoolss = yes
+    passdb backend = tdbsam
+    log file = /var/log/samba/log.%m
+    max log size = 1000
+    logging = file
+    obey pam restrictions = yes
+    unix password sync = no
+    pam password change = yes
+
+# Example share. Create the directory and the Samba user/group first.
+#[share]
+#    path = /srv/samba/share
+#    browseable = yes
+#    read only = yes
+#    valid users = @sambashare
+#    create mask = 0660
+#    directory mask = 0770

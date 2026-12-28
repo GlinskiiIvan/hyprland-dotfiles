@@ -27,22 +27,25 @@ cd ~/dotfiles
 
 1. Ставит пакеты из `packages/*.txt`, затем собирает AUR-пакеты из
    `packages/aur.txt` через `makepkg`.
-2. Переносит существующие `~/.config/*` в
+2. Инициализирует кластер PostgreSQL, если каталог данных ещё пуст;
+   сервис при этом не включается.
+3. Переносит существующие `~/.config/*` в
    `~/.dotfiles-backup-<дата-время>`, затем создаёт симлинки на этот
    репозиторий.
-3. Ставит Oh My Zsh, `zsh-autosuggestions`, `zsh-syntax-highlighting` и
-   powerlevel10k. В `.zshrc` подключает интеграции `fzf`, `zoxide` и
-   `atuin`, если соответствующие команды доступны. При интерактивном
-   запуске может предложить сменить login shell на zsh.
-4. Устанавливает Zen Browser из официального tarball, создаёт первый
+4. Ставит Oh My Zsh, `zsh-autosuggestions`, `zsh-syntax-highlighting` и
+   powerlevel10k. В `.zshrc` подключает интеграции `fzf`, `zoxide`,
+   `atuin` и `pokemon-colorscripts`, если соответствующие команды доступны.
+   При интерактивном запуске может предложить сменить login shell на zsh.
+5. Устанавливает Zen Browser из официального tarball, создаёт первый
    профиль в headless-режиме и подключает к нему только `chrome/` и
    `user.js`.
-5. Копирует SDDM-тему в `/usr/share/sddm/themes/brodyga-nord` и выбирает
+6. Копирует SDDM-тему в `/usr/share/sddm/themes/brodyga-nord` и выбирает
    её в `/etc/sddm.conf.d/20-theme.conf`.
-6. Включает `NetworkManager`, `bluetooth`, `sddm` и Docker
+7. Включает `NetworkManager`, `bluetooth`, `sddm` и Docker
    (`docker.service`, `docker.socket`), добавляет текущего пользователя
-   в группу `docker` и выставляет `graphical.target`.
-7. Применяет выбранную палитру ко всем приложениям.
+   в группу `docker` и выставляет `graphical.target`. Сервисы PostgreSQL,
+   Samba и Valkey не включаются.
+8. Применяет выбранную палитру ко всем приложениям.
 
 Повторный запуск идемпотентен. Уже установленные пакеты пропускаются,
 актуальные симлинки не пересоздаются.
@@ -53,6 +56,7 @@ cd ~/dotfiles
 ./bootstrap.sh --dry-run
 ./bootstrap.sh --only packages
 ./bootstrap.sh --only packages,aur
+./bootstrap.sh --only packages,postgres-init
 ./bootstrap.sh --only link,zen,theme
 ./bootstrap.sh --skip packages,aur,zen
 ./bootstrap.sh --theme dracula
@@ -62,7 +66,7 @@ cd ~/dotfiles
 ./bootstrap.sh --help
 ```
 
-Шаги по умолчанию: `packages aur link shell zen sddm services theme`.
+Шаги по умолчанию: `packages aur postgres-init link shell zen sddm services theme`.
 
 - `--dry-run` только показывает команды.
 - `--only` и `--skip` принимают список шагов через запятую.
@@ -72,6 +76,8 @@ cd ~/dotfiles
   синхронизирована).
 - `--no-chsh` не трогает login shell.
 - `--no-docker-group` не добавляет пользователя в группу `docker`.
+- `postgres-init` можно пропустить через `--skip postgres-init`; тогда
+  `initdb` нужно выполнить вручную.
 
 ## Как устроен репозиторий
 
@@ -96,6 +102,7 @@ cd ~/dotfiles
 │   ├── .p10k.zsh
 │   └── .local/bin/zen
 ├── packages/         списки пакетов по ролям
+├── examples/         примеры конфигов Samba и Valkey
 ├── system/           конфигурация SDDM
 └── README.md
 ```
@@ -166,6 +173,7 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 - `gui.txt` — gimp, keepassxc, obs-studio, pitivi;
 - `productivity.txt` — task, timew;
 - `database.txt` — dbeaver;
+- `servers.txt` — postgresql, samba и valkey; сервисы не включаются;
 - `docker.txt` — Docker Engine, `docker-compose` и `docker-buildx`;
 - `aur.txt` — пакеты, которых нет в официальных репозиториях
   (`lazysql-bin`, `localsend-bin`, `rar`, `beekeeper-studio-bin`,
@@ -184,7 +192,8 @@ Android-инструменты ставятся парой: `android-tools` и `
 добавлены в `gui.txt`. В `aur.txt` также добавлены развлечения:
 `pokemon-colorscripts-git`, `2048-tui`, `setrixtui` и `portproton`.
 `doom-ascii` и `ninvaders` исключены. Серверные пакеты (`postgresql`,
-`valkey`, `samba`) пока отложены до отдельного решения.
+`valkey`, `samba`) добавлены в `servers.txt`; их сервисы не включаются
+автоматически. Настройка серверов описана ниже.
 
 На Arch пакет `bat` устанавливает команду `bat` (в Debian её называют
 `batcat`; при желании можно добавить `alias batcat='bat'`). `lazydocker`
@@ -229,6 +238,74 @@ AUR-пакеты собираются из их AUR git-репозиториев
 ./bootstrap.sh --only packages,aur
 ```
 
+## Серверы
+
+Пакеты `postgresql`, `samba` и `valkey` входят в `servers.txt`, но их
+сервисы не включаются и не запускаются автоматически. Пользователь
+настраивает их и включает сам.
+
+### PostgreSQL
+
+`bootstrap.sh` по шагу `postgres-init` один раз инициализирует кластер в
+`/var/lib/postgres/data`, если он ещё пуст. Сервис остаётся выключенным.
+После установки включи:
+
+```bash
+sudo systemctl enable --now postgresql.service
+```
+
+Параметры для DBeaver:
+
+- host: `localhost`;
+- port: `5432`;
+- database: `postgres`;
+- user: `postgres`;
+- password: пустой.
+
+`initdb` выполняется с дефолтной для Arch локальной `trust`-аутентификацией
+и ролью `postgres`. Это удобно для локальной разработки, но любой локальный
+пользователь сможет подключиться как `postgres`; PostgreSQL по умолчанию
+слушает только localhost. Если нужна парольная аутентификация, её можно
+настроить позже через `pg_hba.conf` и `ALTER ROLE`.
+
+Если шаг `postgres-init` был пропущен, кластер можно создать вручную:
+
+```bash
+sudo -iu postgres initdb -D /var/lib/postgres/data \
+  --locale=C.UTF-8 --encoding=UTF8 \
+  --auth-local=trust --auth-host=trust
+```
+
+### Samba
+
+`samba` установлен, но `smb.service` не включён. Шары не создаются:
+пример конфигурации лежит в `examples/samba/smb.conf.example`.
+
+```bash
+sudo cp ~/dotfiles/examples/samba/smb.conf.example /etc/samba/smb.conf
+sudo smbpasswd -a "$USER"
+sudo testparm -s
+sudo systemctl enable --now smb.service
+```
+
+В примере нет активных шар: блок `[share]` закомментирован. Создай каталог
+и раскомментируй его, когда определишься с путями и правами. `nmb.service`
+нужен только для старого NetBIOS-обзора.
+
+### Valkey
+
+`valkey` установлен, но `valkey.service` не включён. Пакет уже поставляет
+`/etc/valkey/valkey.conf` с локальными настройками и портом `6379`.
+Справочный шаблон для пароля, persistence и лимита памяти лежит в
+`examples/valkey/valkey.conf.example`; его не нужно слепо заменять целиком.
+
+```bash
+sudo systemctl enable --now valkey.service
+```
+
+По умолчанию Valkey слушает `127.0.0.1:6379` и не требует пароля. Для
+удалённого доступа или нескольких пользователей настрой ACL.
+
 ## Интеграции в zsh
 
 `.zshrc` подключает инструменты только при наличии соответствующих команд:
@@ -251,7 +328,7 @@ git pull --ff-only
 Новые пакеты и SDDM-тему при необходимости обновляют отдельными шагами:
 
 ```bash
-./bootstrap.sh --only packages,aur,sddm,theme
+./bootstrap.sh --only packages,aur,postgres-init,sddm,theme
 ```
 
 ## Бэкапы
