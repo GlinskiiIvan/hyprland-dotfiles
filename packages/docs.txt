@@ -1,0 +1,5 @@
+# Audit recommendation: PDF utilities and viewer.
+poppler
+zathura
+# PDF backend for zathura; poppler is already installed above.
+zathura-pdf-poppler

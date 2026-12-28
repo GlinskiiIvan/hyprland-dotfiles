@@ -21,6 +21,7 @@ zen_version="${ZEN_VERSION:-}"
 dry_run=0
 upgrade_packages=1
 change_shell=1
+add_docker_group=1
 theme=""
 only_spec=""
 skip_spec=""
@@ -45,7 +46,7 @@ The default order is:
   shell     install Oh My Zsh, plugins and powerlevel10k; offer chsh
   zen       install Zen Browser tarball and attach its theme
   sddm      install the SDDM theme and select it
-  services  enable NetworkManager, Bluetooth, SDDM and Docker
+  services  enable NetworkManager, Bluetooth, SDDM and Docker; add user to docker group
   theme     apply the active palette to all applications
 
 Options:
@@ -55,6 +56,7 @@ Options:
   --theme NAME       apply this palette instead of the active one
   --no-upgrade       install packages without a full system upgrade
   --no-chsh          do not change the login shell
+  --no-docker-group  do not add the current user to the docker group
   -h, --help         show this help
 
 Environment:
@@ -75,6 +77,7 @@ while (($#)); do
     --theme)    [[ $# -ge 2 ]] || die "--theme needs a value"; theme="$2"; shift ;;
     --no-upgrade) upgrade_packages=0 ;;
     --no-chsh)  change_shell=0 ;;
+    --no-docker-group) add_docker_group=0 ;;
     -h|--help)  usage; exit 0 ;;
     *)          die "unknown option: $1 (try --help)" ;;
   esac
@@ -529,6 +532,19 @@ enable_services() {
   run sudo systemctl enable NetworkManager.service bluetooth.service sddm.service \
     docker.service docker.socket
   run sudo systemctl set-default graphical.target
+
+  if (( add_docker_group )); then
+    if getent group docker >/dev/null 2>&1; then
+      if id -nG "$(id -un)" 2>/dev/null | tr ' ' '\n' | grep -qx docker; then
+        log "user $(id -un) is already in the docker group"
+      else
+        run sudo usermod -aG docker "$(id -un)"
+        log "added $(id -un) to the docker group; re-login to apply"
+      fi
+    else
+      warn "docker group not found; install Docker before adding the user"
+    fi
+  fi
 }
 
 # ── theme ─────────────────────────────────────────────────────────────────

@@ -1,0 +1,7 @@
+# Audit recommendation: system, disk and log monitoring.
+btop
+duf
+fastfetch
+lm_sensors
+lnav
+nvtop

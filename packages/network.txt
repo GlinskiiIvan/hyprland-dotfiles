@@ -1,0 +1,6 @@
+# Audit recommendation: network diagnostics and downloads.
+aria2
+bandwhich
+dog
+mtr
+nmap

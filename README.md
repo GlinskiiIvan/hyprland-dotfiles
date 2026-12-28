@@ -31,15 +31,17 @@ cd ~/dotfiles
    `~/.dotfiles-backup-<дата-время>`, затем создаёт симлинки на этот
    репозиторий.
 3. Ставит Oh My Zsh, `zsh-autosuggestions`, `zsh-syntax-highlighting` и
-   powerlevel10k. При интерактивном запуске может предложить сменить
-   login shell на zsh.
+   powerlevel10k. В `.zshrc` подключает интеграции `fzf`, `zoxide` и
+   `atuin`, если соответствующие команды доступны. При интерактивном
+   запуске может предложить сменить login shell на zsh.
 4. Устанавливает Zen Browser из официального tarball, создаёт первый
    профиль в headless-режиме и подключает к нему только `chrome/` и
    `user.js`.
 5. Копирует SDDM-тему в `/usr/share/sddm/themes/brodyga-nord` и выбирает
    её в `/etc/sddm.conf.d/20-theme.conf`.
 6. Включает `NetworkManager`, `bluetooth`, `sddm` и Docker
-   (`docker.service`, `docker.socket`), выставляет `graphical.target`.
+   (`docker.service`, `docker.socket`), добавляет текущего пользователя
+   в группу `docker` и выставляет `graphical.target`.
 7. Применяет выбранную палитру ко всем приложениям.
 
 Повторный запуск идемпотентен. Уже установленные пакеты пропускаются,
@@ -56,6 +58,7 @@ cd ~/dotfiles
 ./bootstrap.sh --theme dracula
 ./bootstrap.sh --no-upgrade
 ./bootstrap.sh --no-chsh
+./bootstrap.sh --no-docker-group
 ./bootstrap.sh --help
 ```
 
@@ -68,6 +71,7 @@ cd ~/dotfiles
 - `--no-upgrade` ставит пакеты без `pacman -Syu` (база должна быть уже
   синхронизирована).
 - `--no-chsh` не трогает login shell.
+- `--no-docker-group` не добавляет пользователя в группу `docker`.
 
 ## Как устроен репозиторий
 
@@ -146,23 +150,37 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 - `hyprland.txt` — Hyprland, Waybar, rofi, Kitty, SDDM, Qt/KDE-темизация;
 - `fonts.txt` — Open Sans и MesloLGS Nerd Font;
 - `apps.txt` — Neovim, zsh и runtime-зависимости Zen Browser.
-- `cli.txt` — lsd, bat, lazygit, lazydocker;
+- `cli.txt` — lsd, bat, lazygit, lazydocker, а также CLI-набор
+  (atuin, fd, fzf, ripgrep-all, tmux, trash-cli, yazi, zoxide,
+  zip/unzip, jq/yq, python-pip);
+- `network.txt` — aria2, bandwhich, dog, mtr, nmap;
+- `monitoring.txt` — btop, duf, fastfetch, lm_sensors, lnav, nvtop;
+- `media.txt` — mpv, yt-dlp;
+- `docs.txt` — poppler, zathura и backend `zathura-pdf-poppler`;
 - `docker.txt` — Docker Engine, `docker-compose` и `docker-buildx`;
 - `aur.txt` — пакеты, которых нет в официальных репозиториях
   (`lazysql-bin`).
 
 На Arch пакет `bat` устанавливает команду `bat` (в Debian её называют
-`batcat`; при желании можно добавить `alias batcat='bat'`). Для
-`lazydocker` использует Docker из `docker.txt`. Шаг `services` включает
-`docker.service` и `docker.socket`. Чтобы запускать Docker и `lazydocker`
-без `sudo`, нужно добавить пользователя в группу `docker` и перелогиниться:
+`batcat`; при желании можно добавить `alias batcat='bat'`). `lazydocker`
+использует Docker из `docker.txt`. Шаг `services` включает `docker.service`
+и `docker.socket` и по умолчанию добавляет текущего пользователя в группу
+`docker`. После этого нужен повторный вход.
+
+Если добавляешь пользователя вручную (или запускаешь с
+`--no-docker-group`):
 
 ```bash
 sudo usermod -aG docker "$USER"
 ```
 
 Учти: членство в группе `docker` даёт фактически root-эквивалентный доступ
-к системе, поэтому установщик не добавляет туда пользователя автоматически.
+к системе. Если это нежелательно, запусти установщик с
+`--no-docker-group` и добавь пользователя в группу вручную после проверки.
+
+`zathura` без backend не откроет PDF: в `docs.txt` вместе с ним добавлен
+`zathura-pdf-poppler`. Если нужна поддержка дополнительных форматов, вместо
+него можно поставить `zathura-pdf-mupdf`.
 
 AUR-пакеты собираются из их AUR git-репозиториев через `makepkg -si`.
 `base-devel` уже входит в `base.txt`. Зависимости AUR-пакетов, которых нет
@@ -173,6 +191,16 @@ AUR-пакеты собираются из их AUR git-репозиториев
 ```bash
 ./bootstrap.sh --only packages,aur
 ```
+
+## Интеграции в zsh
+
+`.zshrc` подключает инструменты только при наличии соответствующих команд:
+
+- `fzf --zsh`;
+- `zoxide init zsh`;
+- `atuin init zsh`.
+
+Промпт остаётся на powerlevel10k; `starship` в стартер не входит.
 
 ## Обновление конфигов
 

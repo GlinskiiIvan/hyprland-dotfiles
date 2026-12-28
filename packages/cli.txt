@@ -2,6 +2,20 @@
 lsd
 bat
 lazygit
-
-# lazyDocker talks to the Docker daemon installed from packages/docker.txt.
 lazydocker
+
+# Audit recommendation: CLI productivity, data, archives and Python tooling.
+# fzf, zoxide and atuin are wired into home/.zshrc by bootstrap.sh.
+atuin
+fd
+fzf
+ripgrep-all
+tmux
+trash-cli
+yazi
+zoxide
+unzip
+zip
+jq
+yq
+python-pip
