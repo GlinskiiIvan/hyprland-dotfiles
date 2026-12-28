@@ -4,3 +4,8 @@ bandwhich
 dog
 mtr
 nmap
+
+# Optional network additions.
+gping
+termshark
+wireguard-tools

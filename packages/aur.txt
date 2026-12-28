@@ -1,4 +1,12 @@
 # Packages that exist only in the AUR. bootstrap.sh builds them with
-# makepkg using the base-devel packages; AUR build dependencies are not
-# resolved automatically.
+# makepkg -si, which installs missing dependencies from the official
+# repositories. Dependencies that exist only in the AUR must be present
+# beforehand.
 lazysql-bin
+
+# Optional AUR additions.
+localsend-bin
+rar
+beekeeper-studio-bin
+litecli
+insomnia-bin

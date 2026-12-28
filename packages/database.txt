@@ -1,0 +1,2 @@
+# Optional GUI SQL client. AUR-only database clients live in aur.txt.
+dbeaver

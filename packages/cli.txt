@@ -19,3 +19,8 @@ zip
 jq
 yq
 python-pip
+
+# Additional optional textual tools.
+hexyl
+nano
+ripgrep

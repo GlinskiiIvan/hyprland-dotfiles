@@ -152,14 +152,35 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 - `apps.txt` — Neovim, zsh и runtime-зависимости Zen Browser.
 - `cli.txt` — lsd, bat, lazygit, lazydocker, а также CLI-набор
   (atuin, fd, fzf, ripgrep-all, tmux, trash-cli, yazi, zoxide,
-  zip/unzip, jq/yq, python-pip);
-- `network.txt` — aria2, bandwhich, dog, mtr, nmap;
-- `monitoring.txt` — btop, duf, fastfetch, lm_sensors, lnav, nvtop;
-- `media.txt` — mpv, yt-dlp;
-- `docs.txt` — poppler, zathura и backend `zathura-pdf-poppler`;
+  zip/unzip, jq/yq, python-pip, hexyl, nano, ripgrep);
+- `network.txt` — aria2, bandwhich, dog, mtr, nmap, gping, termshark,
+  wireguard-tools;
+- `monitoring.txt` — btop, duf, fastfetch, lm_sensors, lnav, nvtop,
+  bottom, htop, dust, ncdu;
+- `dev.txt` — android-tools, android-udev, cloc, gdb, go, npm;
+- `data.txt` — csvkit, visidata;
+- `graphics.txt` — chafa, grim, imagemagick, jpegoptim, oxipng, slurp;
+- `media.txt` — mpv, yt-dlp, cmus, mediainfo, perl-image-exiftool;
+- `docs.txt` — poppler, zathura, backend `zathura-pdf-poppler`, pandoc-cli;
+- `productivity.txt` — task, timew;
+- `database.txt` — dbeaver;
 - `docker.txt` — Docker Engine, `docker-compose` и `docker-buildx`;
 - `aur.txt` — пакеты, которых нет в официальных репозиториях
-  (`lazysql-bin`).
+  (`lazysql-bin`, `localsend-bin`, `rar`, `beekeeper-studio-bin`,
+  `litecli`, `insomnia-bin`).
+
+Для AUR-пакетов, у которых есть бинарный вариант, используются `-bin`
+сборки: `localsend-bin`, `beekeeper-studio-bin`, `insomnia-bin`.
+Пакеты `rar` и `unrar` конфликтуют — `rar` сам предоставляет `unrar`,
+поэтому оставлен только `rar`. `zip` и `unzip` не конфликтуют и решают
+разные задачи, поэтому оба остаются в списке.
+
+Android-инструменты ставятся парой: `android-tools` и `android-udev`.
+`wireguard-tools` установлен, но для VPN-туннеля всё ещё нужна отдельная
+конфигурация. Тяжёлые GUI-приложения (`gimp`, `obs-studio`, `pitivi`,
+`keepassxc`) и игры сейчас сознательно не входят в стартер. Серверные
+пакеты (`postgresql`, `valkey`, `samba`) тоже отложены до отдельного
+решения.
 
 На Arch пакет `bat` устанавливает команду `bat` (в Debian её называют
 `batcat`; при желании можно добавить `alias batcat='bat'`). `lazydocker`
@@ -183,8 +204,9 @@ sudo usermod -aG docker "$USER"
 него можно поставить `zathura-pdf-mupdf`.
 
 AUR-пакеты собираются из их AUR git-репозиториев через `makepkg -si`.
-`base-devel` уже входит в `base.txt`. Зависимости AUR-пакетов, которых нет
-в списках, `makepkg` автоматически не доустанавливает.
+`base-devel` уже входит в `base.txt`. `makepkg -si` доустанавливает
+отсутствующие зависимости из официальных репозиториев; зависимости,
+которые есть только в AUR, должны быть добавлены заранее.
 
 Изменить состав можно в этих файлах, затем:
 

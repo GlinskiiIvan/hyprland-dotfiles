@@ -1,0 +1,7 @@
+# Optional CLI graphics tools.
+chafa
+grim
+imagemagick
+jpegoptim
+oxipng
+slurp

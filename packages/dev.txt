@@ -1,0 +1,7 @@
+# Development tools from the optional audit set.
+android-tools
+android-udev
+cloc
+gdb
+go
+npm

@@ -1,0 +1,3 @@
+# Optional tabular data tools.
+csvkit
+visidata

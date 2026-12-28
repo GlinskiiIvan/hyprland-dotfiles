@@ -3,3 +3,6 @@ poppler
 zathura
 # PDF backend for zathura; poppler is already installed above.
 zathura-pdf-poppler
+
+# Document conversion.
+pandoc-cli

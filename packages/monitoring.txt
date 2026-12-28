@@ -5,3 +5,9 @@ fastfetch
 lm_sensors
 lnav
 nvtop
+
+# Additional optional monitors and disk tools.
+bottom
+htop
+dust
+ncdu
