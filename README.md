@@ -8,6 +8,12 @@ rofi, Neovim, Dunst, Dolphin/Qt, SDDM, Zen Browser и общий переклю�
 `~/.config` симлинками. Так один `git commit` меняет тему сразу во всём
 десктопе, а не в девяти отдельных репозиториях.
 
+## Документация
+
+- [docs/starter.md](docs/starter.md) — установка, параметры bootstrap,
+  настройка сервисов и полный каталог 135 пакетов с описаниями.
+- [docs/Hyprland_starter_guide_2026-12-28.pdf](docs/Hyprland_starter_guide_2026-12-28.pdf) — PDF-версия руководства.
+
 ## Быстрая установка
 
 Требуется свежий Arch Linux или CachyOS с загруженной системой, сетью и
@@ -102,6 +108,7 @@ cd ~/dotfiles
 │   ├── .p10k.zsh
 │   └── .local/bin/zen
 ├── packages/         списки пакетов по ролям
+├── docs/             руководство по установке и каталог пакетов
 ├── examples/         примеры конфигов Samba и Valkey
 ├── system/           конфигурация SDDM
 └── README.md
