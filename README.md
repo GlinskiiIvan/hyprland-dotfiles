@@ -169,7 +169,8 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 - `docker.txt` — Docker Engine, `docker-compose` и `docker-buildx`;
 - `aur.txt` — пакеты, которых нет в официальных репозиториях
   (`lazysql-bin`, `localsend-bin`, `rar`, `beekeeper-studio-bin`,
-  `litecli`, `insomnia-bin`).
+  `litecli`, `insomnia-bin`, `pokemon-colorscripts-git`, `2048-tui`,
+  `setrixtui`, `portproton`).
 
 Для AUR-пакетов, у которых есть бинарный вариант, используются `-bin`
 сборки: `localsend-bin`, `beekeeper-studio-bin`, `insomnia-bin`.
@@ -180,8 +181,10 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 Android-инструменты ставятся парой: `android-tools` и `android-udev`.
 `wireguard-tools` установлен, но для VPN-туннеля всё ещё нужна отдельная
 конфигурация. GUI-приложения `gimp`, `obs-studio`, `pitivi` и `keepassxc`
-добавлены в `gui.txt`. Игры и серверные пакеты (`postgresql`, `valkey`,
-`samba`) пока отложены до отдельного решения.
+добавлены в `gui.txt`. В `aur.txt` также добавлены развлечения:
+`pokemon-colorscripts-git`, `2048-tui`, `setrixtui` и `portproton`.
+`doom-ascii` и `ninvaders` исключены. Серверные пакеты (`postgresql`,
+`valkey`, `samba`) пока отложены до отдельного решения.
 
 На Arch пакет `bat` устанавливает команду `bat` (в Debian её называют
 `batcat`; при желании можно добавить `alias batcat='bat'`). `lazydocker`
@@ -232,7 +235,8 @@ AUR-пакеты собираются из их AUR git-репозиториев
 
 - `fzf --zsh`;
 - `zoxide init zsh`;
-- `atuin init zsh`.
+- `atuin init zsh`;
+- `pokemon-colorscripts -r` при старте терминала.
 
 Промпт остаётся на powerlevel10k.
 

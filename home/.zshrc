@@ -131,3 +131,8 @@ fi
 if command -v atuin >/dev/null 2>&1; then
   eval "$(atuin init zsh)"
 fi
+
+# Pokemon colorscript on terminal startup.
+if command -v pokemon-colorscripts >/dev/null 2>&1; then
+  pokemon-colorscripts -r
+fi

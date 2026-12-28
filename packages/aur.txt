@@ -10,3 +10,9 @@ rar
 beekeeper-studio-bin
 litecli
 insomnia-bin
+
+# Entertainment additions.
+pokemon-colorscripts-git
+2048-tui
+setrixtui
+portproton
