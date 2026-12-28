@@ -161,7 +161,9 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 - `data.txt` — csvkit, visidata;
 - `graphics.txt` — chafa, grim, imagemagick, jpegoptim, oxipng, slurp;
 - `media.txt` — mpv, yt-dlp, cmus, mediainfo, perl-image-exiftool;
-- `docs.txt` — poppler, zathura, backend `zathura-pdf-poppler`, pandoc-cli;
+- `docs.txt` — poppler, poppler-data, zathura, backend `zathura-pdf-mupdf`,
+  pandoc-cli;
+- `gui.txt` — gimp, keepassxc, obs-studio, pitivi;
 - `productivity.txt` — task, timew;
 - `database.txt` — dbeaver;
 - `docker.txt` — Docker Engine, `docker-compose` и `docker-buildx`;
@@ -172,15 +174,14 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 Для AUR-пакетов, у которых есть бинарный вариант, используются `-bin`
 сборки: `localsend-bin`, `beekeeper-studio-bin`, `insomnia-bin`.
 Пакеты `rar` и `unrar` конфликтуют — `rar` сам предоставляет `unrar`,
-поэтому оставлен только `rar`. `zip` и `unzip` не конфликтуют и решают
-разные задачи, поэтому оба остаются в списке.
+поэтому `unrar` полностью исключён. `zip` и `unzip` не конфликтуют и
+решают разные задачи, поэтому оба остаются в списке.
 
 Android-инструменты ставятся парой: `android-tools` и `android-udev`.
 `wireguard-tools` установлен, но для VPN-туннеля всё ещё нужна отдельная
-конфигурация. Тяжёлые GUI-приложения (`gimp`, `obs-studio`, `pitivi`,
-`keepassxc`) и игры сейчас сознательно не входят в стартер. Серверные
-пакеты (`postgresql`, `valkey`, `samba`) тоже отложены до отдельного
-решения.
+конфигурация. GUI-приложения `gimp`, `obs-studio`, `pitivi` и `keepassxc`
+добавлены в `gui.txt`. Игры и серверные пакеты (`postgresql`, `valkey`,
+`samba`) пока отложены до отдельного решения.
 
 На Arch пакет `bat` устанавливает команду `bat` (в Debian её называют
 `batcat`; при желании можно добавить `alias batcat='bat'`). `lazydocker`
@@ -200,8 +201,19 @@ sudo usermod -aG docker "$USER"
 `--no-docker-group` и добавь пользователя в группу вручную после проверки.
 
 `zathura` без backend не откроет PDF: в `docs.txt` вместе с ним добавлен
-`zathura-pdf-poppler`. Если нужна поддержка дополнительных форматов, вместо
-него можно поставить `zathura-pdf-mupdf`.
+`zathura-pdf-mupdf`. Он конфликтует с `zathura-pdf-poppler`, поэтому
+используется один backend. `poppler` и `poppler-data` остаются для
+`pdftotext` и корректного отображения PDF с CJK-кодировками.
+
+Если на существующей системе уже установлен `zathura-pdf-poppler`, перед
+обновлением удали его, иначе `zathura-pdf-mupdf` не установится:
+
+```bash
+sudo pacman -R zathura-pdf-poppler
+```
+
+Аналогично, если установлен `unrar`, он конфликтует с `rar`; удали `unrar`
+перед установкой нового набора.
 
 AUR-пакеты собираются из их AUR git-репозиториев через `makepkg -si`.
 `base-devel` уже входит в `base.txt`. `makepkg -si` доустанавливает
@@ -222,7 +234,7 @@ AUR-пакеты собираются из их AUR git-репозиториев
 - `zoxide init zsh`;
 - `atuin init zsh`.
 
-Промпт остаётся на powerlevel10k; `starship` в стартер не входит.
+Промпт остаётся на powerlevel10k.
 
 ## Обновление конфигов
 

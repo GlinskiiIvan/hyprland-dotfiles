@@ -1,8 +1,9 @@
-# Audit recommendation: PDF utilities and viewer.
+# PDF utilities and viewer.
 poppler
+poppler-data
 zathura
-# PDF backend for zathura; poppler is already installed above.
-zathura-pdf-poppler
+# zathura-pdf-mupdf conflicts with zathura-pdf-poppler; mupdf is the single backend.
+zathura-pdf-mupdf
 
 # Document conversion.
 pandoc-cli

@@ -1,0 +1,5 @@
+# GUI applications approved from the deferred optional set.
+gimp
+keepassxc
+obs-studio
+pitivi
