@@ -6,7 +6,7 @@
  **/
 
 // @import "palettes/gruvbox-dark.rasi"
-@import "palettes/everforest-dark.rasi"
+// @import "palettes/everforest-dark.rasi"
 // @import "palettes/nord.rasi"
 // @import "palettes/dracula.rasi"
-// @import "palettes/rose-pine.rasi"
+@import "palettes/rose-pine.rasi"

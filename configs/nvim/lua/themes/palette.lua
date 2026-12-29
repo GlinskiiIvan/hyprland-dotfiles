@@ -16,6 +16,6 @@
 
 -- return require("themes.palettes.nord")
 -- return require("themes.palettes.gruvbox-dark")
-return require("themes.palettes.everforest-dark")
+-- return require("themes.palettes.everforest-dark")
 -- return require("themes.palettes.dracula")
--- return require("themes.palettes.rose-pine")
+return require("themes.palettes.rose-pine")
