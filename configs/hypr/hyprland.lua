@@ -38,6 +38,9 @@ local configDir = os.getenv("XDG_CONFIG_HOME") or ((os.getenv("HOME") or "") .. 
 local powermenu = configDir .. "/rofi/scripts/powermenu/main.sh"
 local launcher = configDir .. "/rofi/scripts/launcher/main.sh"
 local themeSwitcher = configDir .. "/rofi/scripts/theme-switcher/main.sh"
+local screenshotMenu = configDir .. "/rofi/scripts/screenshot/main.sh"
+local screenshotFull = configDir .. "/rofi/scripts/screenshot/full.sh"
+local screenshotWindow = configDir .. "/rofi/scripts/screenshot/window.sh"
 
 -------------------
 ---- AUTOSTART ----
@@ -275,6 +278,15 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(launcher))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(themeSwitcher))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
+-- Full-screen screenshot to ~/Pictures/Screenshots.
+hl.bind("Print", hl.dsp.exec_cmd(screenshotFull))
+
+-- Choose a window and save it to ~/Pictures/Screenshots.
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(screenshotWindow))
+
+-- Rofi screenshot menu: full screen, selected region, or a window.
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshotMenu))
+
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
@@ -291,7 +303,8 @@ end
 
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+-- Moved from SUPER+SHIFT+S to free that shortcut for the screenshot menu.
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))

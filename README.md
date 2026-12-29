@@ -11,7 +11,7 @@ rofi, Neovim, Dunst, Dolphin/Qt, SDDM, Zen Browser и общий переклю�
 ## Документация
 
 - [docs/starter.md](docs/starter.md) — установка, параметры bootstrap,
-  настройка сервисов и полный каталог 159 пакетов с описаниями.
+  настройка сервисов и полный каталог 160 пакетов с описаниями.
 - [docs/Hyprland_starter_guide_2026-12-28.pdf](docs/Hyprland_starter_guide_2026-12-28.pdf) — PDF-версия руководства.
 
 ## Быстрая установка
@@ -98,7 +98,7 @@ cd ~/dotfiles
 │   ├── hyprlock/     активная раскладка, обои и оверлеи блокировки
 │   ├── waybar/       бар, модули, палитры
 │   ├── kitty/        терминал
-│   ├── rofi/         лаунчер, питание, звук, Bluetooth, переключатель тем
+│   ├── rofi/         лаунчер, питание, звук, Bluetooth, скриншоты, темы
 │   ├── nvim/         LazyVim и палитры
 │   ├── dunst/        уведомления
 │   ├── sddm/         исходники темы экрана входа и theme.sh
@@ -159,6 +159,18 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 > системного пользователя `sddm`. Не храните в этом каталоге ничего,
 > кроме файлов темы.
 
+## Скриншоты
+
+- `Print` — полноэкранный скриншот в `~/Pictures/Screenshots`.
+- `SUPER + Print` — выбор окна.
+- `SUPER + SHIFT + S` — rofi-меню: весь экран, выделенная область или окно.
+
+Для области используется `hyprshot`, для выбора окна — исправленная
+обёртка `window.sh` (hyprshot падает, если есть окно на special workspace).
+Оба варианта сохраняют снимок в `~/Pictures/Screenshots`, копируют его в
+буфер и показывают уведомление. Полноэкранный снимок теперь тоже
+копируется в буфер и показывает уведомление.
+
 ## Пакеты
 
 Списки лежат в `packages/` и разбиты по смыслу:
@@ -179,8 +191,8 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 - `lang.txt` — python, go, nodejs, rust (cargo), jre-openjdk, perl, lua,
   luajit, clang, gcc;
 - `data.txt` — csvkit, visidata;
-- `graphics.txt` — chafa, grim, imagemagick, resvg, jpegoptim, oxipng,
-  slurp;
+- `graphics.txt` — chafa, grim, hyprshot, imagemagick, resvg, jpegoptim,
+  oxipng, slurp;
 - `media.txt` — mpv, yt-dlp, cmus, mediainfo, perl-image-exiftool;
 - `docs.txt` — poppler, poppler-data, zathura, backend `zathura-pdf-mupdf`,
   pandoc-cli, TeX Live (latexextra, binextra, fontsrecommended,

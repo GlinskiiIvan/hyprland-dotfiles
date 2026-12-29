@@ -20,6 +20,11 @@
 │   ├── powermenu/
 │   │   ├── main.sh
 │   │   └── style.rasi
+│   ├── screenshot/
+│   │   ├── main.sh              # скриншоты: экран/область/окно (SUPER + SHIFT + S)
+│   │   ├── full.sh              # полноэкранный скриншот
+│   │   ├── window.sh            # выбор окна с обходом special workspace
+│   │   └── style.rasi
 │   └── theme-switcher/
 │       ├── main.sh              # точка входа (в Hyprland: SUPER + T)
 │       ├── mode.sh              # script-mode: список тем и применение

@@ -1,6 +1,7 @@
 # Optional CLI graphics tools.
 chafa
 grim
+hyprshot
 imagemagick
 resvg
 jpegoptim

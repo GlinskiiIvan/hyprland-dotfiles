@@ -1,0 +1,109 @@
+/**
+ * Rofi screenshot menu, styled like the powermenu.
+ *
+ * Uses the active palette and the shared base; this file only declares
+ * the menu layout and selected/hover states.
+ **/
+
+@import "../../themes/palette.rasi"
+@import "../../themes/base.rasi"
+
+configuration {
+    show-icons: false;
+}
+
+* {
+    font: "MesloLGS Nerd Font Mono 10";
+}
+
+window {
+    transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    fullscreen:                  false;
+    /* Same tile width as the six-button powermenu, but for three buttons. */
+    width:                       408px;
+    padding:                     0px;
+    border:                      0px solid;
+    border-radius:               20px;
+    cursor:                      "default";
+}
+
+mainbox {
+    enabled:                     true;
+    spacing:                     0px;
+    margin:                      0px;
+    padding:                     0px;
+    border:                      0px solid;
+    border-radius:               0px;
+    background-color:            transparent;
+    children:                    [ "inputbar", "listview", "message" ];
+}
+
+inputbar {
+    enabled:                     true;
+    spacing:                     0px;
+    padding:                     100px 80px;
+    background-color:            transparent;
+    background-image:            @wallpaper-wide;
+    children:                    [ "dummy", "prompt" ];
+}
+
+prompt {
+    enabled:                     true;
+    padding:                     12px;
+    border-radius:               12px;
+    background-color:            @accent-alt;
+    text-color:                  @bg;
+}
+
+listview {
+    enabled:                     true;
+    columns:                     3;
+    lines:                       1;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    fixed-height:                true;
+    fixed-columns:               true;
+    spacing:                     15px;
+    margin:                      15px;
+    cursor:                      "default";
+}
+
+element {
+    enabled:                     true;
+    padding:                     30px 10px;
+    border-radius:               12px;
+    background-color:            @bg-elevated;
+    text-color:                  @fg-bright;
+}
+
+element-text {
+    font:                        "MesloLGS Nerd Font Mono bold 32";
+    horizontal-align:            0.5;
+}
+
+element selected.normal {
+    background-color:            @accent;
+    text-color:                  @bg;
+}
+
+/*****----- Message / footer -----*****/
+message {
+    enabled:                     true;
+    margin:                      0px;
+    padding:                     15px;
+    border-radius:               0px;
+    background-color:            @bg-elevated;
+    text-color:                  @fg-bright;
+}
+
+textbox {
+    background-color:            inherit;
+    text-color:                  inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+}
