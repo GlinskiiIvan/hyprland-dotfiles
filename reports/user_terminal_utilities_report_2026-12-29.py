@@ -1,7 +1,7 @@
 import ast, re
 from collections import Counter, defaultdict
 
-# Берём исходную классификацию из первого отчёта, чтобы не дублировать 159 записей.
+# Берём исходную классификацию из первого отчёта, чтобы не дублировать её.
 old_src = open('reports/package_interface_report_2026-12-29.py', encoding='utf-8').read()
 old_tree = ast.parse(old_src)
 old_M = None
@@ -17,13 +17,13 @@ EXCLUDED = {
     'Системные сервисы и демоны': ['networkmanager','wpa_supplicant','pipewire','pipewire-pulse','pipewire-alsa','pipewire-jack','wireplumber','bluez','bluez-utils'],
     'Библиотеки-зависимости': ['nss','dbus-glib','libpulse','gst-plugin-pipewire'],
     'Серверные пакеты': ['postgresql','samba','valkey'],
-    'Данные и udev-правила': ['android-udev','poppler-data'],
+    'Данные и udev-правила': ['android-udev','poppler-data','tesseract-data-eng','tesseract-data-rus'],
 }
 excluded_names = {p for group in EXCLUDED.values() for p in group}
 utils = {p: v for p, v in old_M.items() if v[0] == 'utils'}
 included = {p: v for p, v in utils.items() if p not in excluded_names}
-assert len(utils) == 97, len(utils)
-assert len(included) == 68, len(included)
+assert len(utils) == 101, len(utils)
+assert len(included) == 70, len(included)
 assert set(utils) - set(included) == excluded_names
 
 text = open('docs/starter.md', encoding='utf-8').read()
@@ -53,6 +53,7 @@ for sub in rows:
 
 section_counts = {title: len(rows[old]) for title, old in SECTIONS}
 assert sum(section_counts.values()) == len(included)
+section_sizes = sorted(section_counts.items(), key=lambda item: item[1], reverse=True)
 exclusion_counts = {name: len(pkgs) for name, pkgs in EXCLUDED.items()}
 
 def ts(s):
@@ -131,14 +132,14 @@ head = f'''#block(fill: navy, inset: 18pt, radius: 5pt, width: 100%)[
   #v(4pt)
   #text(fill: white, size: 25pt, weight: "bold")[Терминальные утилиты]
   #v(2pt)
-  #text(fill: soft, size: 14pt)[68 команд, которые запускает пользователь]
+  #text(fill: soft, size: 14pt)[{len(included)} команд, которые запускает пользователь]
   #v(8pt)
-  #text(fill: soft, size: 9pt)[Коммит a202396 · 29 декабря 2026 г.]
+  #text(fill: soft, size: 9pt)[По состоянию на 29 декабря 2026 г.]
 ]
 
 #v(10pt)
 
-Это уточнение первого отчёта: из 97 пакетов группы Utils отобраны {len(included)} пользовательских CLI-утилит. В отчёт не входят GUI- и TUI-приложения — они разобраны в первом отчёте — а также компиляторы, рантаймы, build-тулчейн, библиотеки-зависимости, системные сервисы и серверные пакеты.
+Это уточнение первого отчёта: из группы Utils (пакетов: {len(utils)}) отобраны {len(included)} пользовательских CLI-утилит. В отчёт не входят GUI- и TUI-приложения — они разобраны в первом отчёте — а также компиляторы, рантаймы, build-тулчейн, библиотеки-зависимости, системные сервисы и серверные пакеты.
 
 #v(4pt)
 #grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 8pt,
@@ -149,7 +150,7 @@ head = f'''#block(fill: navy, inset: 18pt, radius: 5pt, width: 100%)[
 )
 
 #v(10pt)
-*Что не вошло.* Из 97 пакетов Utils исключены 29: языки, компиляторы и рантаймы; `base-devel`; системные сервисы и демоны; библиотеки-зависимости; серверные пакеты; данные и udev-правила.
+*Что не вошло.* В группе Utils (пакетов: {len(utils)}) исключены {sum(exclusion_counts.values())}: языки, компиляторы и рантаймы; `base-devel`; системные сервисы и демоны; библиотеки-зависимости; серверные пакеты; данные, udev-правила и языковые пакеты OCR.
 
 #v(3pt)
 {excl_table}
@@ -172,18 +173,18 @@ for title, old in SECTIONS:
     body += ptable_call(items) + '\n\n'
 body = body.rsplit('#pagebreak()', 1)[0]
 
-tail = '''
+tail = f'''
 #v(8pt)
 = Коротко
 
-- 68 утилит распределены по 7 категориям; это только те команды из Utils, которые пользователь запускает сам.
-- Самая большая категория — документы, медиа и графика (19), затем файлы, архивы и поиск (18) и система с контейнерами (13).
+- {len(included)} утилит распределены по {len(SECTIONS)} категориям; это только те команды из Utils, которые пользователь запускает сам.
+- Самая большая категория — {section_sizes[0][0].lower()} ({section_sizes[0][1]}), затем {section_sizes[1][0].lower()} ({section_sizes[1][1]}) и {section_sizes[2][0].lower()} ({section_sizes[2][1]}).
 - Разработка представлена только пользовательскими CLI-инструментами (git, npm, docker и др.); компиляторы, языковые рантаймы и `base-devel` в отчёт не включены.
 - Если нужны команды вроде `nmcli`, `bluetoothctl`, `wpctl` или `psql`, их можно добавить отдельно: сейчас пакеты с этими демонами и серверами исключены как инфраструктура.
 
 #v(8pt)
 #block(fill: soft, inset: 12pt, radius: 4pt)[
-  #text(size: 8pt, fill: muted)[Отчёт подготовлен по состоянию репозитория на коммит a202396. Классификация — редакторская и ориентирована на повседневное использование в терминале.]
+  #text(size: 8pt, fill: muted)[Отчёт подготовлен по состоянию репозитория на 29 декабря 2026 г. Классификация — редакторская и ориентирована на повседневное использование в терминале.]
 ]
 '''
 

@@ -12,7 +12,7 @@ old_M = get_assign('reports/package_interface_report_2026-12-29.py', 'M')
 EXCLUDED = get_assign('reports/user_terminal_utilities_report_2026-12-29.py', 'EXCLUDED')
 excluded_names = {p for pkgs in EXCLUDED.values() for p in pkgs}
 included = {p: v for p, v in old_M.items() if v[0] == 'utils' and p not in excluded_names}
-assert len(included) == 68, len(included)
+assert len(included) == 70, len(included)
 
 TEX = ['texlive-latexextra', 'texlive-binextra', 'texlive-fontsrecommended', 'texlive-langcyrillic', 'texlive-xetex']
 
@@ -29,6 +29,19 @@ TITLES = {
 }
 
 S = {
+'hyprshot': [
+ ('Скриншот всего экрана', 'hyprshot -m output'),
+ ('Скриншот области', 'hyprshot -m region'),
+ ('Скриншот окна', 'hyprshot -m window'),
+ ('Сохранить в другой каталог', 'hyprshot -m region -o ~/Pictures/Screenshots'),
+],
+'tesseract': [
+ ('Распознать текст на изображении', 'tesseract image.png stdout -l rus+eng'),
+ ('Сохранить результат в файл', 'tesseract image.png out -l rus+eng'),
+ ('Распознать PDF', 'tesseract scan.pdf stdout -l rus+eng'),
+ ('Сохранить распознанный PDF', 'tesseract image.png out pdf -l rus+eng'),
+ ('Список установленных языков', 'tesseract --list-langs'),
+],
 '7zip': [
  ('Посмотреть содержимое архива', '7z l archive.7z'),
  ('Создать архив', '7z a archive.7z dir/'),
@@ -559,7 +572,7 @@ for p, (cat, sub) in included.items():
     purpose = PURPOSE.get(p, desc[p][1].replace('`', ''))
     entries.append({'section': SECTION_MAP[sub], 'title': title, 'note': note, 'purpose': purpose, 'scenarios': S[p]})
 entries.append({'section': 'Документы, медиа и графика', 'title': 'TeX Live', 'note': '5 пакетов', 'purpose': TEX_PURPOSE, 'scenarios': TEX_SCENARIOS})
-assert len(entries) == 64, len(entries)
+assert len(entries) == 66, len(entries)
 
 by_section = defaultdict(list)
 for e in entries:
@@ -620,7 +633,7 @@ head = f'''#block(fill: navy, inset: 14pt, radius: 5pt, width: 100%)[
   #v(1pt)
   #text(fill: soft, size: 11pt)[Основные сценарии и команды]
   #v(5pt)
-  #text(fill: soft, size: 8pt)[64 строки · 68 пакетов · 7 категорий · коммит a202396]
+  #text(fill: soft, size: 8pt)[{len(entries)} блоков · {len(included)} пакетов · {len(ORDER)} категорий · по состоянию на 29 декабря 2026 г.]
 ]
 
 #v(6pt)

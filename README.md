@@ -12,7 +12,12 @@ rofi, Neovim, Dunst, Dolphin/Qt, SDDM, Zen Browser и общий переклю�
 
 - [docs/starter.md](docs/starter.md) — установка, параметры bootstrap,
   настройка сервисов и полный каталог 164 пакетов с описаниями.
-- [docs/Hyprland_starter_guide_2026-12-28.pdf](docs/Hyprland_starter_guide_2026-12-28.pdf) — PDF-версия руководства.
+- [docs/Hyprland_starter_guide_2026-12-29.pdf](docs/Hyprland_starter_guide_2026-12-29.pdf) — PDF-версия руководства.
+- [docs/package_interface_report_2026-12-29.pdf](docs/package_interface_report_2026-12-29.pdf) — пакеты по типам интерфейса (GUI/TUI/Utils).
+- [docs/terminal_utilities_full_cheatsheet_2026-12-29.pdf](docs/terminal_utilities_full_cheatsheet_2026-12-29.pdf) — полная шпаргалка по терминальным утилитам.
+- [docs/hyprland_keybinds_cheatsheet_2026-12-29.pdf](docs/hyprland_keybinds_cheatsheet_2026-12-29.pdf) — все горячие клавиши Hyprland.
+- [docs/tui_keybinds_cheatsheet_2026-12-29.pdf](docs/tui_keybinds_cheatsheet_2026-12-29.pdf) — горячие клавиши всех TUI-приложений стартера.
+- [reports/README.md](reports/README.md) — исходники отчётов и генераторы.
 
 ## Быстрая установка
 
@@ -115,6 +120,7 @@ cd ~/dotfiles
 │   └── .local/bin/zen
 ├── packages/         списки пакетов по ролям
 ├── docs/             руководство по установке и каталог пакетов
+├── reports/          исходники отчётов, читшитов и генераторы
 ├── examples/         примеры конфигов Samba и Valkey
 ├── system/           конфигурация SDDM
 └── README.md
@@ -173,6 +179,14 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 Оба варианта сохраняют снимок в `~/Pictures/Screenshots`, копируют его в
 буфер и показывают уведомление. Полноэкранный снимок теперь тоже
 копируется в буфер и показывает уведомление.
+
+## Управление окнами
+
+- `SUPER + стрелки` — перемещение фокуса между окнами.
+- `SUPER + SHIFT + стрелки` — обмен активного окна с соседним.
+- `SUPER + CTRL + стрелки` — изменение размера активного окна с шагом 20 px.
+- `SUPER + ЛКМ` и перетаскивание — перемещение окна; `SUPER + ПКМ` и
+  перетаскивание — изменение размера мышью.
 
 ## Изображения и видео
 
@@ -296,6 +310,8 @@ AUR-пакеты собираются из их AUR git-репозиториев
 автоматически и синхронизирует базы; если запустить только `--only aur`,
 это сделает сам AUR-шаг. После включения всё равно нужен правильный
 32-битный Vulkan-драйвер — он зависит от видеокарты и в стартер не входит.
+Для NVIDIA 580xx это `lib32-nvidia-580xx-utils` из AUR; для остальных карт
+подойдёт соответствующий `lib32-vulkan-*` из `multilib`.
 
 Изменить состав можно в этих файлах, затем:
 
@@ -446,6 +462,12 @@ nvim --headless -u NONE --cmd 'set rtp+=~/.config/nvim' \
   появится. Установщик предупредит об этом, но файл не удаляет.
 - Если включён другой display manager (`gdm`, `lightdm`, `ly`,
   `greetd`), его нужно отключить перед использованием `sddm`.
+- SDDM запускает greeter через X11. На NVIDIA 580xx после обновления
+  `xorg-server` до 26+ нужен `nvidia-580xx-utils` не ниже
+  `580.196.11-3`: в нём есть `/usr/share/X11/xorg.conf.d/20-nvidia-ignore-abi.conf`
+  с `Option "IgnoreABI" "1"`. Без него Xorg не загружает `nvidia_drv.so`,
+  и SDDM остаётся на экране инициализации, хотя Hyprland (Wayland)
+  запускается. Обновите пакет из AUR.
 - Настройки мониторов в `hyprland.lua` универсальные (`preferred` /
   `auto`). Для конкретного ноутбука или нескольких мониторов их стоит
   поправить под себя.

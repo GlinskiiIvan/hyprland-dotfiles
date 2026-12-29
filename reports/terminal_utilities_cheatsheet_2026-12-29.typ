@@ -47,7 +47,7 @@
   #v(1pt)
   #text(fill: soft, size: 11pt)[Основные сценарии и команды]
   #v(5pt)
-  #text(fill: soft, size: 8pt)[64 строки · 68 пакетов · 7 категорий · коммит a202396]
+  #text(fill: soft, size: 8pt)[66 блоков · 70 пакетов · 7 категорий · по состоянию на 29 декабря 2026 г.]
 ]
 
 #v(6pt)
@@ -259,7 +259,7 @@
   "Тихий режим", cmd("wget -q URL"),
 )
 
-= Документы, медиа и графика — 15
+= Документы, медиа и графика — 17
 
 #tool("chafa", none, "Просмотр изображений в терминале.",
   "Показать изображение", cmd("chafa image.png"),
@@ -290,6 +290,13 @@
   "Скриншот области", cmd("grim -g \"$(slurp)\" shot.png"),
   "Скриншот с курсором", cmd("grim -c shot.png"),
   "Скриншот с масштабом", cmd("grim -s 2 shot.png"),
+)
+
+#tool("hyprshot", none, "Скриншоты окон, областей и мониторов Hyprland; выбор окна мышью.",
+  "Скриншот всего экрана", cmd("hyprshot -m output"),
+  "Скриншот области", cmd("hyprshot -m region"),
+  "Скриншот окна", cmd("hyprshot -m window"),
+  "Сохранить в другой каталог", cmd("hyprshot -m region -o ~/Pictures/Screenshots"),
 )
 
 #tool("jpegoptim", none, "Оптимизация JPEG.",
@@ -353,6 +360,14 @@
   "Показать размеры", cmd("slurp -d"),
   "Выбрать точку", cmd("slurp -p"),
   "Выбрать дисплей", cmd("slurp -o"),
+)
+
+#tool("tesseract", none, "OCR-движок для распознавания текста.",
+  "Распознать текст на изображении", cmd("tesseract image.png stdout -l rus+eng"),
+  "Сохранить результат в файл", cmd("tesseract image.png out -l rus+eng"),
+  "Распознать PDF", cmd("tesseract scan.pdf stdout -l rus+eng"),
+  "Сохранить распознанный PDF", cmd("tesseract image.png out pdf -l rus+eng"),
+  "Список установленных языков", cmd("tesseract --list-langs"),
 )
 
 #tool("TeX Live", "5 пакетов", "LaTeX-тулчейн: XeLaTeX, latexmk, кириллица и шрифты.",

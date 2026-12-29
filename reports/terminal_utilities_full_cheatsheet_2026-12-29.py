@@ -13,8 +13,14 @@ user_by_cat = defaultdict(list)
 for e in user_entries:
     user_by_cat[e['section']].append(e)
 
-assert len(user_entries) == 64
-assert sum(len(v) for v in infra_by_cat.values()) == 29
+assert len(user_entries) == 66
+assert sum(len(v) for v in infra_by_cat.values()) == 31
+
+user_blocks = len(user_entries)
+infra_blocks = sum(len(v) for v in infra_by_cat.values())
+utils_packages = len(user['included']) + infra_blocks
+total_blocks = user_blocks + infra_blocks
+total_categories = len(user_order) + len(infra_order)
 
 all_sections = [(cat, len(user_by_cat[cat]), 'Пользовательский CLI') for cat in user_order]
 all_sections += [(cat, len(infra_by_cat[cat]), 'Служебные утилиты') for cat in infra_order]
@@ -98,18 +104,18 @@ head = f'''#block(fill: navy, inset: 14pt, radius: 5pt, width: 100%)[
   #v(1pt)
   #text(fill: soft, size: 11pt)[Пользовательский CLI + служебные утилиты и инфраструктура]
   #v(5pt)
-  #text(fill: soft, size: 8pt)[93 блока · 97 пакетов Utils · 13 категорий · коммит a202396]
+  #text(fill: soft, size: 8pt)[блоков: {total_blocks} · пакетов Utils: {utils_packages} · категорий: {total_categories} · по состоянию на 29 декабря 2026 г.]
 ]
 
 #v(6pt)
-Документ объединяет два предыдущих читшита: пользовательский CLI (64 блока, 68 пакетов) и служебные утилиты/инфраструктуру (29 пакетов). TeX Live показан одной строкой, поэтому 97 пакетов Utils дают 93 блока. В каждом блоке слева сценарий, справа команда; полный синтаксис — `команда --help`.
+Документ объединяет два предыдущих читшита: пользовательский CLI (блоков: {user_blocks}, пакетов: {len(user['included'])}) и служебные утилиты/инфраструктуру (пакетов: {infra_blocks}). TeX Live показан одной строкой, поэтому пакеты Utils ({utils_packages}) дают {total_blocks} блоков. В каждом блоке слева сценарий, справа команда; полный синтаксис — `команда --help`.
 
 #v(4pt)
 #grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 8pt,
-  stat([93], [блока], navy),
-  stat([97], [пакетов Utils], rgb("#3568a8")),
-  stat([64], [пользовательский CLI], rgb("#2f8a63")),
-  stat([29], [служебные пакеты], rgb("#a86b2d")),
+  stat([{total_blocks}], [блоков], navy),
+  stat([{utils_packages}], [пакетов Utils], rgb("#3568a8")),
+  stat([{user_blocks}], [пользовательский CLI], rgb("#2f8a63")),
+  stat([{infra_blocks}], [служебные пакеты], rgb("#a86b2d")),
 )
 
 #v(8pt)
@@ -130,24 +136,24 @@ def tool_block(e):
     out += ')\n\n'
     return out
 
-body = '= Часть 1. Пользовательский CLI — 64 блока\n\n'
+body = f'= Часть 1. Пользовательский CLI — {user_blocks} блоков\n\n'
 for cat in user_order:
     items = user_by_cat[cat]
     body += f'== {cat} — {len(items)}\n\n'
     for e in items:
         body += tool_block(e)
 
-body += '#pagebreak()\n= Часть 2. Служебные утилиты и инфраструктура — 29 пакетов\n\n'
+body += f'#pagebreak()\n= Часть 2. Служебные утилиты и инфраструктура — пакетов: {infra_blocks}\n\n'
 for cat in infra_order:
     items = infra_by_cat[cat]
     body += f'== {cat} — {len(items)}\n\n'
     for e in items:
         body += tool_block(e)
 
-tail = '''
+tail = f'''
 #v(4pt)
 #block(fill: soft, inset: 10pt, radius: 4pt)[
-  #text(size: 7.3pt, fill: muted)[TeX Live в части 1 объединяет пакеты: texlive-latexextra, texlive-binextra, texlive-fontsrecommended, texlive-langcyrillic, texlive-xetex. Состав частей соответствует двум предыдущим читшитам: 68 пользовательских пакетов + 29 служебных = 97 пакетов Utils. Сценарии подобраны как типовые; для нестандартных задач смотрите `--help` и документацию конкретной утилиты.]
+  #text(size: 7.3pt, fill: muted)[TeX Live в части 1 объединяет пакеты: texlive-latexextra, texlive-binextra, texlive-fontsrecommended, texlive-langcyrillic, texlive-xetex. Состав частей соответствует двум предыдущим читшитам: {len(user['included'])} пользовательских пакетов + {infra_blocks} служебных = {utils_packages} пакетов Utils. Сценарии подобраны как типовые; для нестандартных задач смотрите `--help` и документацию конкретной утилиты.]
 ]
 '''
 

@@ -254,6 +254,18 @@ S = {
  ('Извлечь текст CJK PDF', 'pdftotext cjk.pdf -'),
  ('Проверить CJK PDF', 'pdfinfo cjk.pdf'),
 ],
+'tesseract-data-eng': [
+ ('Проверить пакет', 'pacman -Q tesseract-data-eng'),
+ ('Файлы пакета', 'pacman -Ql tesseract-data-eng'),
+ ('Проверить языковые данные', 'tesseract --list-langs'),
+ ('Распознать английский текст', 'tesseract image.png stdout -l eng'),
+],
+'tesseract-data-rus': [
+ ('Проверить пакет', 'pacman -Q tesseract-data-rus'),
+ ('Файлы пакета', 'pacman -Ql tesseract-data-rus'),
+ ('Проверить языковые данные', 'tesseract --list-langs'),
+ ('Распознать русский текст', 'tesseract image.png stdout -l rus'),
+],
 }
 
 PURPOSE = {
@@ -277,6 +289,8 @@ PURPOSE = {
 'valkey': 'Сервер Valkey, Redis-совместимый; сервис не включается автоматически.',
 'android-udev': 'udev-правила для Android-устройств.',
 'poppler-data': 'Данные для PDF с CJK-кодировками.',
+'tesseract-data-eng': 'Английские языковые данные OCR.',
+'tesseract-data-rus': 'Русские языковые данные OCR.',
 }
 
 text = open('docs/starter.md', encoding='utf-8').read()
@@ -300,7 +314,7 @@ for cat in CAT_ORDER:
         entries_by_cat[cat].append({'title': title, 'note': note, 'purpose': purpose, 'scenarios': S[p]})
     entries_by_cat[cat].sort(key=lambda e: e['title'].lower())
 total = sum(len(v) for v in entries_by_cat.values())
-assert total == 29, total
+assert total == 31, total
 
 def ts(s):
     return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
@@ -368,11 +382,11 @@ head = f'''#block(fill: navy, inset: 14pt, radius: 5pt, width: 100%)[
   #v(1pt)
   #text(fill: soft, size: 11pt)[Рантаймы, сервисы, библиотеки и инфраструктура]
   #v(5pt)
-  #text(fill: soft, size: 8pt)[29 пакетов · 6 категорий · коммит a202396]
+  #text(fill: soft, size: 8pt)[пакетов: {total} · категорий: {len(CAT_ORDER)} · по состоянию на 29 декабря 2026 г.]
 ]
 
 #v(6pt)
-Этот читшит дополняет пользовательскую шпаргалку: в него попали 29 пакетов группы Utils, которые не являются повседневными CLI-утилитами. Для компиляторов и рантаймов показаны команды запуска и сборки, для сервисов — управление через `systemctl` и профильные CLI, для библиотек и data-пакетов — проверка и использование через другие инструменты.
+Этот читшит дополняет пользовательскую шпаргалку: в него попали пакеты группы Utils (всего {total}), которые не являются повседневными CLI-утилитами. Для компиляторов и рантаймов показаны команды запуска и сборки, для сервисов — управление через `systemctl` и профильные CLI, для библиотек и data-пакетов — проверка и использование через другие инструменты.
 
 #v(4pt)
 {summary_table}
