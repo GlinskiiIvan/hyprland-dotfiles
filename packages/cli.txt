@@ -16,6 +16,10 @@ yazi
 zoxide
 unzip
 zip
+# Yazi dependencies: file type detection, archives and Wayland clipboard.
+file
+7zip
+wl-clipboard
 jq
 yq
 python-pip

@@ -2,6 +2,7 @@
 chafa
 grim
 imagemagick
+resvg
 jpegoptim
 oxipng
 slurp

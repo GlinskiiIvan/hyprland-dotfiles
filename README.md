@@ -11,7 +11,7 @@ rofi, Neovim, Dunst, Dolphin/Qt, SDDM, Zen Browser и общий переклю�
 ## Документация
 
 - [docs/starter.md](docs/starter.md) — установка, параметры bootstrap,
-  настройка сервисов и полный каталог 155 пакетов с описаниями.
+  настройка сервисов и полный каталог 159 пакетов с описаниями.
 - [docs/Hyprland_starter_guide_2026-12-28.pdf](docs/Hyprland_starter_guide_2026-12-28.pdf) — PDF-версия руководства.
 
 ## Быстрая установка
@@ -41,9 +41,10 @@ cd ~/dotfiles
    репозиторий.
 4. Ставит Oh My Zsh, `zsh-autosuggestions`, `zsh-syntax-highlighting` и
    powerlevel10k. В `.zshrc` подключает интеграции `fzf`, `zoxide`
-   и `atuin`, если соответствующие команды доступны. Покемон в Kitty
-   запускается из `configs/kitty/start-shell.sh`. При интерактивном
-   запуске может предложить сменить login shell на zsh.
+   и `atuin`, а также функцию `y` для Yazi, если соответствующие команды
+   доступны. Покемон в Kitty запускается из
+   `configs/kitty/start-shell.sh`. При интерактивном запуске может
+   предложить сменить login shell на zsh.
 5. Устанавливает Zen Browser из официального tarball, создаёт первый
    профиль в headless-режиме и подключает к нему только `chrome/` и
    `user.js`.
@@ -168,7 +169,8 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 - `apps.txt` — Neovim, zsh и runtime-зависимости Zen Browser.
 - `cli.txt` — lsd, bat, lazygit, lazydocker, а также CLI-набор
   (atuin, fd, fzf, ripgrep-all, tmux, trash-cli, yazi, zoxide,
-  zip/unzip, jq/yq, python-pip, hexyl, nano, ripgrep);
+  zip/unzip/7zip, file, wl-clipboard, jq/yq, python-pip, hexyl, nano,
+  ripgrep);
 - `network.txt` — aria2, bandwhich, dog, mtr, nmap, gping, termshark,
   wireguard-tools;
 - `monitoring.txt` — btop, duf, fastfetch, lm_sensors, lnav, nvtop,
@@ -177,7 +179,8 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 - `lang.txt` — python, go, nodejs, rust (cargo), jre-openjdk, perl, lua,
   luajit, clang, gcc;
 - `data.txt` — csvkit, visidata;
-- `graphics.txt` — chafa, grim, imagemagick, jpegoptim, oxipng, slurp;
+- `graphics.txt` — chafa, grim, imagemagick, resvg, jpegoptim, oxipng,
+  slurp;
 - `media.txt` — mpv, yt-dlp, cmus, mediainfo, perl-image-exiftool;
 - `docs.txt` — poppler, poppler-data, zathura, backend `zathura-pdf-mupdf`,
   pandoc-cli, TeX Live (latexextra, binextra, fontsrecommended,
@@ -335,6 +338,7 @@ sudo systemctl enable --now valkey.service
 - `fzf --zsh`;
 - `zoxide init zsh`;
 - `atuin init zsh`.
+- функция `y` запускает Yazi и после выхода переходит в выбранный каталог.
 
 Промпт остаётся на powerlevel10k.
 
