@@ -11,7 +11,7 @@ rofi, Neovim, Dunst, Dolphin/Qt, SDDM, Zen Browser и общий переклю�
 ## Документация
 
 - [docs/starter.md](docs/starter.md) — установка, параметры bootstrap,
-  настройка сервисов и полный каталог 135 пакетов с описаниями.
+  настройка сервисов и полный каталог 155 пакетов с описаниями.
 - [docs/Hyprland_starter_guide_2026-12-28.pdf](docs/Hyprland_starter_guide_2026-12-28.pdf) — PDF-версия руководства.
 
 ## Быстрая установка
@@ -31,7 +31,8 @@ cd ~/dotfiles
 
 Установщик:
 
-1. Ставит пакеты из `packages/*.txt`, затем собирает AUR-пакеты из
+1. Ставит пакеты из `packages/*.txt`, включает pnpm через
+   `corepack enable pnpm`, затем собирает AUR-пакеты из
    `packages/aur.txt` через `makepkg`.
 2. Инициализирует кластер PostgreSQL, если каталог данных ещё пуст;
    сервис при этом не включается.
@@ -171,13 +172,18 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
   wireguard-tools;
 - `monitoring.txt` — btop, duf, fastfetch, lm_sensors, lnav, nvtop,
   bottom, htop, dust, ncdu;
-- `dev.txt` — android-tools, android-udev, cloc, gdb, go, npm;
+- `dev.txt` — android-tools, android-udev, cloc, gdb, npm, corepack;
+- `lang.txt` — python, go, nodejs, rust (cargo), jre-openjdk, perl, lua,
+  luajit, clang, gcc;
 - `data.txt` — csvkit, visidata;
 - `graphics.txt` — chafa, grim, imagemagick, jpegoptim, oxipng, slurp;
 - `media.txt` — mpv, yt-dlp, cmus, mediainfo, perl-image-exiftool;
 - `docs.txt` — poppler, poppler-data, zathura, backend `zathura-pdf-mupdf`,
-  pandoc-cli;
-- `gui.txt` — gimp, keepassxc, obs-studio, pitivi;
+  pandoc-cli, TeX Live (latexextra, binextra, fontsrecommended,
+  langcyrillic, xetex), typst;
+- `office.txt` — LibreOffice Fresh для DOCX, XLSX, PPTX, ODT, ODS и других
+  офисных форматов, а также русский языковой пакет;
+- `gui.txt` — gimp, keepassxc, obs-studio, pitivi, obsidian;
 - `productivity.txt` — task, timew;
 - `database.txt` — dbeaver;
 - `servers.txt` — postgresql, samba и valkey; сервисы не включаются;
@@ -185,7 +191,13 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 - `aur.txt` — пакеты, которых нет в официальных репозиториях
   (`lazysql-bin`, `localsend-bin`, `rar`, `beekeeper-studio-bin`,
   `litecli`, `insomnia-bin`, `pokemon-colorscripts-git`, `2048-tui`,
-  `setrixtui`, `portproton`).
+  `setrixtui`, `portproton`, `onlyoffice-bin`).
+
+Офисные документы по умолчанию открываются в LibreOffice: шаг `link`
+подключает `configs/root/mimeapps.list`, где для DOC/DOCX/ODT, XLS/XLSX/ODS
+и PPT/PPTX/ODP назначены Writer, Calc и Impress. ONLYOFFICE установлен и
+доступен через «Открыть с помощью»; чтобы сделать его основным, замени
+`libreoffice-*.desktop` на `onlyoffice-desktopeditors.desktop` в этом файле.
 
 Для AUR-пакетов, у которых есть бинарный вариант, используются `-bin`
 сборки: `localsend-bin`, `beekeeper-studio-bin`, `insomnia-bin`.
@@ -222,7 +234,9 @@ sudo usermod -aG docker "$USER"
 `zathura` без backend не откроет PDF: в `docs.txt` вместе с ним добавлен
 `zathura-pdf-mupdf`. Он конфликтует с `zathura-pdf-poppler`, поэтому
 используется один backend. `poppler` и `poppler-data` остаются для
-`pdftotext` и корректного отображения PDF с CJK-кодировками.
+`pdftotext` и корректного отображения PDF с CJK-кодировками. В
+`configs/root/mimeapps.list` PDF по умолчанию назначен на
+`org.pwmt.zathura.desktop`.
 
 Если на существующей системе уже установлен `zathura-pdf-poppler`, перед
 обновлением удали его, иначе `zathura-pdf-mupdf` не установится:

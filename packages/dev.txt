@@ -3,5 +3,5 @@ android-tools
 android-udev
 cloc
 gdb
-go
 npm
+corepack

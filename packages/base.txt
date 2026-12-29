@@ -3,9 +3,9 @@
 # they depend on the machine and must be installed by the user.
 git
 curl
+wget
 tar
 xz
-python
 sudo
 gawk
 procps-ng

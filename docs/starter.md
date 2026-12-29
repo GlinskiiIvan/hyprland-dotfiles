@@ -1,6 +1,6 @@
 # Hyprland starter: установка и состав
 
-Руководство соответствует коммиту `c4e3066`. В стартере 135 package-записей: 125 официальных и 10 AUR. Пакеты разложены по файлам `packages/*.txt`.
+Руководство описывает текущее состояние репозитория. В стартере 155 package-записей: 144 официальных и 11 AUR. Пакеты разложены по файлам `packages/*.txt`.
 
 PDF-версия: [Hyprland_starter_guide_2026-12-28.pdf](Hyprland_starter_guide_2026-12-28.pdf).
 
@@ -23,8 +23,8 @@ cd ~/dotfiles
 
 | Шаг | Действие |
 |---|---|
-| `packages` | Ставит официальные пакеты из `packages/*.txt`, кроме `aur.txt`. |
-| `aur` | Собирает 10 AUR-пакетов из `packages/aur.txt` через `makepkg -si`. |
+| `packages` | Ставит официальные пакеты из `packages/*.txt`, кроме `aur.txt`, и включает pnpm через `corepack enable pnpm`. |
+| `aur` | Собирает 11 AUR-пакетов из `packages/aur.txt` через `makepkg -si`. |
 | `postgres-init` | Инициализирует кластер PostgreSQL, если он ещё пуст; сервис не включает. |
 | `link` | Делает backup существующих конфигов и создаёт симлинки на репозиторий. |
 | `shell` | Ставит Oh My Zsh, плагины и powerlevel10k; предлагает сменить login shell на zsh. |
@@ -103,6 +103,10 @@ sudo systemctl enable --now valkey.service
 
 По умолчанию Valkey слушает `127.0.0.1:6379` и не требует пароля. Для удалённого доступа или нескольких пользователей настрой ACL.
 
+### Офисные документы
+
+В стартере два офисных пакета: LibreOffice Fresh и ONLYOFFICE. Шаг `link` подключает `configs/root/mimeapps.list`, в котором DOC/DOCX/ODT, XLS/XLSX/ODS и PPT/PPTX/ODP по умолчанию назначены LibreOffice Writer, Calc и Impress, а PDF — на zathura. ONLYOFFICE установлен и доступен через «Открыть с помощью»; чтобы сделать его основным, замени `libreoffice-*.desktop` на `onlyoffice-desktopeditors.desktop` в этом файле.
+
 ### Обновление
 
 ```bash
@@ -119,7 +123,7 @@ git pull --ff-only
 
 ## Каталог пакетов
 
-В рабочем наборе 135 пакетных записей: 125 официальных и 10 AUR. Ниже — все пакеты по file-спискам с кратким назначением. AUR-пакеты собраны отдельно; остальные ставятся из официальных репозиториев.
+В рабочем наборе 155 пакетных записей: 144 официальных и 11 AUR. Ниже — все пакеты по file-спискам с кратким назначением. AUR-пакеты собраны отдельно; остальные ставятся из официальных репозиториев.
 
 ### base.txt — База системы (25)
 
@@ -127,9 +131,9 @@ git pull --ff-only
 |---|---|
 | `git` | Система контроля версий Git. |
 | `curl` | HTTP/HTTPS-клиент и загрузчик. |
+| `wget` | Загрузчик файлов из сети по HTTP/HTTPS/FTP. |
 | `tar` | Архиватор tar. |
 | `xz` | Сжатие XZ/LZMA. |
-| `python` | Python 3; venv и ensurepip уже внутри. |
 | `sudo` | Запуск команд с правами администратора. |
 | `gawk` | GNU awk для обработки текста. |
 | `procps-ng` | Утилиты процессов: ps, top, kill. |
@@ -262,7 +266,7 @@ git pull --ff-only
 | `mediainfo` | Информация о медиафайлах. |
 | `perl-image-exiftool` | Чтение и запись EXIF-метаданных. |
 
-### docs.txt — Документы и PDF (5)
+### docs.txt — Документы и PDF (11)
 
 | Пакет | Краткое описание |
 |---|---|
@@ -271,8 +275,21 @@ git pull --ff-only
 | `zathura` | PDF-просмотрщик. |
 | `zathura-pdf-mupdf` | PDF/ePub/XPS backend MuPDF. |
 | `pandoc-cli` | Конвертер документов Pandoc. |
+| `texlive-latexextra` | LaTeX и дополнительные пакеты для сборки документов. |
+| `texlive-binextra` | Вспомогательные утилиты TeX Live: latexmk, biber и другие. |
+| `texlive-fontsrecommended` | Рекомендуемые шрифты TeX Live. |
+| `texlive-langcyrillic` | Поддержка кириллицы в LaTeX, включая русский язык. |
+| `texlive-xetex` | XeLaTeX для сборки документов с системными шрифтами. |
+| `typst` | Компилятор Typst для вёрстки документов. |
 
-### gui.txt — GUI-приложения (4)
+### office.txt — Офисные документы (2)
+
+| Пакет | Краткое описание |
+|---|---|
+| `libreoffice-fresh` | Офисный пакет для DOCX, XLSX, PPTX, ODT, ODS, RTF и других форматов. |
+| `libreoffice-fresh-ru` | Русский языковой пакет для LibreOffice Fresh. |
+
+### gui.txt — GUI-приложения (5)
 
 | Пакет | Краткое описание |
 |---|---|
@@ -280,6 +297,7 @@ git pull --ff-only
 | `keepassxc` | Менеджер паролей. |
 | `obs-studio` | Запись и стриминг экрана. |
 | `pitivi` | Видеоредактор. |
+| `obsidian` | Приложение для заметок и базы знаний в Markdown. |
 
 ### graphics.txt — Графика (6)
 
@@ -312,6 +330,21 @@ git pull --ff-only
 |---|---|
 | `dbeaver` | GUI-клиент баз данных. |
 
+### lang.txt — Языки программирования (10)
+
+| Пакет | Краткое описание |
+|---|---|
+| `python` | Python 3; venv и ensurepip уже внутри. |
+| `go` | Компилятор Go. |
+| `nodejs` | Среда выполнения JavaScript Node.js. |
+| `rust` | Компилятор Rust; пакет также предоставляет Cargo и rustfmt. |
+| `jre-openjdk` | Java Runtime Environment OpenJDK. |
+| `perl` | Интерпретатор Perl. |
+| `lua` | Интерпретатор Lua. |
+| `luajit` | JIT-компилятор Lua 5.1. |
+| `clang` | Компилятор C/C++ семейства Clang/LLVM. |
+| `gcc` | Компилятор C/C++ GNU Compiler Collection. |
+
 ### dev.txt — Разработка (6)
 
 | Пакет | Краткое описание |
@@ -320,8 +353,8 @@ git pull --ff-only
 | `android-udev` | udev-правила для Android-устройств. |
 | `cloc` | Подсчёт строк кода. |
 | `gdb` | Отладчик GNU. |
-| `go` | Компилятор Go. |
 | `npm` | Менеджер пакетов Node.js. |
+| `corepack` | Управление версиями пакетных менеджеров Node.js; pnpm активируется через `corepack enable pnpm`. |
 
 ### servers.txt — Серверы (3)
 
@@ -331,7 +364,7 @@ git pull --ff-only
 | `samba` | Samba (SMB/CIFS); сервис не включается. |
 | `valkey` | Сервер Valkey, Redis-совместимый; сервис не включается. |
 
-### aur.txt — AUR-пакеты (10)
+### aur.txt — AUR-пакеты (11)
 
 | Пакет | Краткое описание |
 |---|---|
@@ -341,6 +374,7 @@ git pull --ff-only
 | `beekeeper-studio-bin` | GUI SQL-клиент. |
 | `litecli` | SQLite CLI с автодополнением. |
 | `insomnia-bin` | GUI-клиент для API. |
+| `onlyoffice-bin` | Офисный пакет ONLYOFFICE для DOCX, XLSX, PPTX и других форматов. |
 | `pokemon-colorscripts-git` | Случайный Pokemon ASCII при старте zsh. |
 | `2048-tui` | Игра 2048 в терминале. |
 | `setrixtui` | Головоломка Setrix в терминале. |
@@ -377,5 +411,4 @@ zsh -n home/.zshrc
 ./bootstrap.sh --only aur --dry-run
 ```
 
-Первый dry-run должен показать 125 официальных пакетов, второй — 10 AUR-пакетов. Полную установку AUR и серверных сервисов лучше проверять на чистой ВМ.
-
+Первый dry-run должен показать 144 официальных пакетов и `sudo corepack enable pnpm`, второй — 11 AUR-пакетов. Полную установку AUR и серверных сервисов лучше проверять на чистой ВМ.

@@ -3,3 +3,4 @@ gimp
 keepassxc
 obs-studio
 pitivi
+obsidian

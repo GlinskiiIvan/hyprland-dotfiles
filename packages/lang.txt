@@ -1,0 +1,14 @@
+# Programming languages and compilers installed explicitly.
+# Keep language toolchains here even when another package pulls them in
+# transitively, so the installed set stays visible and intentional.
+python
+go
+nodejs
+# The rust package provides rustc, cargo and rustfmt.
+rust
+jre-openjdk
+perl
+lua
+luajit
+clang
+gcc

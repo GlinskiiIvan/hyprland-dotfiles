@@ -7,3 +7,13 @@ zathura-pdf-mupdf
 
 # Document conversion.
 pandoc-cli
+
+# Compact TeX Live set for LaTeX documents and PDF builds.
+texlive-latexextra
+texlive-binextra
+texlive-fontsrecommended
+texlive-langcyrillic
+texlive-xetex
+
+# Typst typesetting system.
+typst

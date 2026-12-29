@@ -10,9 +10,13 @@ rar
 beekeeper-studio-bin
 litecli
 insomnia-bin
+onlyoffice-bin
 
 # Entertainment additions.
 pokemon-colorscripts-git
 2048-tui
 setrixtui
 portproton
+
+# Build dependencies rust (setrixtui) and clang (2048-tui) are listed
+# explicitly in packages/lang.txt.

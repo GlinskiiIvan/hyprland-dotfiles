@@ -1,0 +1,4 @@
+# Office suite for DOCX, XLSX, PPTX, ODT, ODS, RTF and other office formats.
+libreoffice-fresh
+# Russian interface and spellcheck dictionaries.
+libreoffice-fresh-ru

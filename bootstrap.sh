@@ -238,6 +238,13 @@ install_packages() {
   else
     run sudo pacman -S --needed "${packages[@]}"
   fi
+
+  if ((dry_run)) || command -v corepack >/dev/null 2>&1; then
+    log "enabling pnpm via Corepack"
+    run sudo corepack enable pnpm
+  else
+    warn "corepack is not installed; skipping pnpm activation"
+  fi
 }
 
 # ── AUR ───────────────────────────────────────────────────────────────────
