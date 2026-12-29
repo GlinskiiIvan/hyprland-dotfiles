@@ -306,7 +306,13 @@ sections[:] = [
     section for section in sections
     if not section[0].lower().startswith("colors:")
 ]
-upsert(preamble, sections, "General", {"ColorScheme": selected_display})
+upsert(preamble, sections, "General", {
+    "ColorScheme": selected_display,
+    # KDE applications (Dolphin, etc.) launch Terminal=true desktop files
+    # through TerminalApplication; Kitty is the starter terminal.
+    "TerminalApplication": "kitty",
+    "TerminalService": "kitty.desktop",
+})
 # Keep KColorSchemeManager (created by Dolphin at startup) from
 # replacing the palette with its own scheme: a non-empty value that
 # matches no installed scheme makes it leave the palette alone, so

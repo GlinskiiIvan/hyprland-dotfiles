@@ -3,6 +3,7 @@ chafa
 grim
 hyprshot
 imagemagick
+imv
 resvg
 jpegoptim
 oxipng

@@ -1,6 +1,6 @@
 # Hyprland starter: установка и состав
 
-Руководство описывает текущее состояние репозитория. В стартере 160 package-записей: 149 официальных и 11 AUR. Пакеты разложены по файлам `packages/*.txt`.
+Руководство описывает текущее состояние репозитория. В стартере 161 package-записей: 150 официальных и 11 AUR. Пакеты разложены по файлам `packages/*.txt`.
 
 PDF-версия: [Hyprland_starter_guide_2026-12-28.pdf](Hyprland_starter_guide_2026-12-28.pdf).
 
@@ -81,6 +81,20 @@ cd ~/dotfiles
 
 Для области используется `hyprshot`, для выбора окна — исправленная обёртка `window.sh` (hyprshot падает, если есть окно на special workspace). Оба варианта сохраняют снимок в `~/Pictures/Screenshots`, копируют его в буфер и показывают уведомление. Полноэкранный снимок теперь тоже копируется в буфер и показывает уведомление.
 
+### Изображения и видео
+
+Изображения по умолчанию открываются в `imv`, видео и аудио — в `mpv`. Ассоциации прописаны в `configs/root/mimeapps.list`; GIMP остаётся альтернативой для изображений. ICO, PSD и PPM назначены на GIMP.
+
+### Текст и исходники
+
+- `.txt`, JSON, YAML, TOML, исходники и конфиги → Neovim;
+- TypeScript `.ts`, `.tsx`, `.mts`, `.cts` → Neovim;
+- `.md` → Obsidian;
+- `.html`, `.xml` → Zen;
+- `.csv`, `.tsv`, `.rtf` → ONLYOFFICE.
+
+Dolphin запускает терминальные приложения (включая Neovim) через Kitty: в `kdeglobals` выставляются `TerminalApplication=kitty` и `TerminalService=kitty.desktop`.
+
 ### PostgreSQL
 
 Пакет и кластер уже готовы после `postgres-init`. Сервис остаётся выключенным:
@@ -117,7 +131,7 @@ sudo systemctl enable --now valkey.service
 
 ### Офисные документы
 
-В стартере два офисных пакета: LibreOffice Fresh и ONLYOFFICE. Шаг `link` подключает `configs/root/mimeapps.list`, в котором DOC/DOCX/ODT, XLS/XLSX/ODS и PPT/PPTX/ODP по умолчанию назначены LibreOffice Writer, Calc и Impress, а PDF — на zathura. ONLYOFFICE установлен и доступен через «Открыть с помощью»; чтобы сделать его основным, замени `libreoffice-*.desktop` на `onlyoffice-desktopeditors.desktop` в этом файле.
+В стартере два офисных пакета: LibreOffice Fresh и ONLYOFFICE. Шаг `link` подключает `configs/root/mimeapps.list`, в котором DOC/DOCX/ODT, XLS/XLSX/ODS, PPT/PPTX/ODP, CSV/TSV и RTF по умолчанию назначены на `onlyoffice-desktopeditors.desktop`, а PDF — на zathura. LibreOffice установлен и доступен через «Открыть с помощью»; чтобы сделать его основным, замени `onlyoffice-desktopeditors.desktop` на `libreoffice-*.desktop` в этом файле.
 
 ### Обновление
 
@@ -135,7 +149,7 @@ git pull --ff-only
 
 ## Каталог пакетов
 
-В рабочем наборе 160 пакетных записей: 149 официальных и 11 AUR. Ниже — все пакеты по file-спискам с кратким назначением. AUR-пакеты собраны отдельно; остальные ставятся из официальных репозиториев.
+В рабочем наборе 161 пакетных записей: 150 официальных и 11 AUR. Ниже — все пакеты по file-спискам с кратким назначением. AUR-пакеты собраны отдельно; остальные ставятся из официальных репозиториев.
 
 ### base.txt — База системы (25)
 
@@ -314,7 +328,7 @@ git pull --ff-only
 | `pitivi` | Видеоредактор. |
 | `obsidian` | Приложение для заметок и базы знаний в Markdown. |
 
-### graphics.txt — Графика (8)
+### graphics.txt — Графика (9)
 
 | Пакет | Краткое описание |
 |---|---|
@@ -322,6 +336,7 @@ git pull --ff-only
 | `grim` | Скриншоты в Wayland. |
 | `hyprshot` | Скриншоты окон, областей и мониторов Hyprland; выбор окна мышью. |
 | `imagemagick` | Обработка изображений из CLI. |
+| `imv` | Лёгкий просмотрщик изображений для Wayland и X11. |
 | `resvg` | Рендеринг SVG; нужен Yazi для SVG-превью. |
 | `jpegoptim` | Оптимизация JPEG. |
 | `oxipng` | Оптимизация PNG. |
@@ -428,4 +443,4 @@ zsh -n home/.zshrc
 ./bootstrap.sh --only aur --dry-run
 ```
 
-Первый dry-run должен показать 149 официальных пакетов и `sudo corepack enable pnpm`, второй — 11 AUR-пакетов. Полную установку AUR и серверных сервисов лучше проверять на чистой ВМ.
+Первый dry-run должен показать 150 официальных пакетов и `sudo corepack enable pnpm`, второй — 11 AUR-пакетов. Полную установку AUR и серверных сервисов лучше проверять на чистой ВМ.

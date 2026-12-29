@@ -11,7 +11,7 @@ rofi, Neovim, Dunst, Dolphin/Qt, SDDM, Zen Browser и общий переклю�
 ## Документация
 
 - [docs/starter.md](docs/starter.md) — установка, параметры bootstrap,
-  настройка сервисов и полный каталог 160 пакетов с описаниями.
+  настройка сервисов и полный каталог 161 пакетов с описаниями.
 - [docs/Hyprland_starter_guide_2026-12-28.pdf](docs/Hyprland_starter_guide_2026-12-28.pdf) — PDF-версия руководства.
 
 ## Быстрая установка
@@ -171,6 +171,24 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 буфер и показывают уведомление. Полноэкранный снимок теперь тоже
 копируется в буфер и показывает уведомление.
 
+## Изображения и видео
+
+Изображения по умолчанию открываются в `imv`, видео и аудио — в `mpv`.
+Ассоциации прописаны в `configs/root/mimeapps.list`; GIMP остаётся
+альтернативой для изображений. ICO, PSD и PPM назначены на GIMP.
+
+## Текст и исходники
+
+- `.txt`, JSON, YAML, TOML, исходники и конфиги → Neovim;
+- TypeScript `.ts`, `.tsx`, `.mts`, `.cts` → Neovim;
+- `.md` → Obsidian;
+- `.html`, `.xml` → Zen;
+- `.csv`, `.tsv`, `.rtf` → ONLYOFFICE.
+
+Dolphin запускает терминальные приложения (включая Neovim) через Kitty:
+в `kdeglobals` выставляются `TerminalApplication=kitty` и
+`TerminalService=kitty.desktop`.
+
 ## Пакеты
 
 Списки лежат в `packages/` и разбиты по смыслу:
@@ -191,7 +209,7 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
 - `lang.txt` — python, go, nodejs, rust (cargo), jre-openjdk, perl, lua,
   luajit, clang, gcc;
 - `data.txt` — csvkit, visidata;
-- `graphics.txt` — chafa, grim, hyprshot, imagemagick, resvg, jpegoptim,
+- `graphics.txt` — chafa, grim, hyprshot, imagemagick, imv, resvg, jpegoptim,
   oxipng, slurp;
 - `media.txt` — mpv, yt-dlp, cmus, mediainfo, perl-image-exiftool;
 - `docs.txt` — poppler, poppler-data, zathura, backend `zathura-pdf-mupdf`,
@@ -209,11 +227,12 @@ ROFI_RETV=1 ROFI_INFO=rose-pine \
   `litecli`, `insomnia-bin`, `pokemon-colorscripts-git`, `2048-tui`,
   `setrixtui`, `portproton`, `onlyoffice-bin`).
 
-Офисные документы по умолчанию открываются в LibreOffice: шаг `link`
-подключает `configs/root/mimeapps.list`, где для DOC/DOCX/ODT, XLS/XLSX/ODS
-и PPT/PPTX/ODP назначены Writer, Calc и Impress. ONLYOFFICE установлен и
-доступен через «Открыть с помощью»; чтобы сделать его основным, замени
-`libreoffice-*.desktop` на `onlyoffice-desktopeditors.desktop` в этом файле.
+Офисные документы по умолчанию открываются в ONLYOFFICE: шаг `link`
+подключает `configs/root/mimeapps.list`, где DOC/DOCX/ODT, XLS/XLSX/ODS,
+PPT/PPTX/ODP, CSV/TSV и RTF назначены на `onlyoffice-desktopeditors.desktop`.
+LibreOffice установлен и доступен через «Открыть с помощью»; чтобы сделать
+его основным, замени `onlyoffice-desktopeditors.desktop` на
+`libreoffice-*.desktop` в этом файле.
 
 Для AUR-пакетов, у которых есть бинарный вариант, используются `-bin`
 сборки: `localsend-bin`, `beekeeper-studio-bin`, `insomnia-bin`.
