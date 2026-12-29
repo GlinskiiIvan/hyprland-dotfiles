@@ -11,7 +11,7 @@ rofi, Neovim, Dunst, Dolphin/Qt, SDDM, Zen Browser и общий переклю�
 ## Документация
 
 - [docs/starter.md](docs/starter.md) — установка, параметры bootstrap,
-  настройка сервисов и полный каталог 161 пакетов с описаниями.
+  настройка сервисов и полный каталог 164 пакетов с описаниями.
 - [docs/Hyprland_starter_guide_2026-12-28.pdf](docs/Hyprland_starter_guide_2026-12-28.pdf) — PDF-версия руководства.
 
 ## Быстрая установка
@@ -31,8 +31,9 @@ cd ~/dotfiles
 
 Установщик:
 
-1. Ставит пакеты из `packages/*.txt`, включает pnpm через
-   `corepack enable pnpm`, затем собирает AUR-пакеты из
+1. При необходимости включает репозиторий `multilib`, затем ставит
+   пакеты из `packages/*.txt`, включает pnpm через
+   `corepack enable pnpm` и собирает AUR-пакеты из
    `packages/aur.txt` через `makepkg`.
 2. Инициализирует кластер PostgreSQL, если каталог данных ещё пуст;
    сервис при этом не включается.
@@ -75,7 +76,7 @@ cd ~/dotfiles
 ./bootstrap.sh --help
 ```
 
-Шаги по умолчанию: `packages aur postgres-init link shell zen sddm services theme`.
+Шаги по умолчанию: `multilib packages aur postgres-init link shell zen sddm services theme`.
 
 - `--dry-run` только показывает команды.
 - `--only` и `--skip` принимают список шагов через запятую.
@@ -87,6 +88,8 @@ cd ~/dotfiles
 - `--no-docker-group` не добавляет пользователя в группу `docker`.
 - `postgres-init` можно пропустить через `--skip postgres-init`; тогда
   `initdb` нужно выполнить вручную.
+- `multilib` можно пропустить через `--skip multilib`; перед сборкой AUR
+  он всё равно включается автоматически, потому что этого требует Portproton.
 
 ## Как устроен репозиторий
 
@@ -214,7 +217,8 @@ Dolphin запускает терминальные приложения (вкл
 - `media.txt` — mpv, yt-dlp, cmus, mediainfo, perl-image-exiftool;
 - `docs.txt` — poppler, poppler-data, zathura, backend `zathura-pdf-mupdf`,
   pandoc-cli, TeX Live (latexextra, binextra, fontsrecommended,
-  langcyrillic, xetex), typst;
+  langcyrillic, xetex), typst, tesseract с английскими и русскими
+  языковыми данными;
 - `office.txt` — LibreOffice Fresh для DOCX, XLSX, PPTX, ODT, ODS и других
   офисных форматов, а также русский языковой пакет;
 - `gui.txt` — gimp, keepassxc, obs-studio, pitivi, obsidian;
@@ -287,6 +291,11 @@ AUR-пакеты собираются из их AUR git-репозиториев
 `base-devel` уже входит в `base.txt`. `makepkg -si` доустанавливает
 отсутствующие зависимости из официальных репозиториев; зависимости,
 которые есть только в AUR, должны быть добавлены заранее.
+
+Для `portproton` нужен репозиторий `multilib`. Шаг `multilib` включает его
+автоматически и синхронизирует базы; если запустить только `--only aur`,
+это сделает сам AUR-шаг. После включения всё равно нужен правильный
+32-битный Vulkan-драйвер — он зависит от видеокарты и в стартер не входит.
 
 Изменить состав можно в этих файлах, затем:
 

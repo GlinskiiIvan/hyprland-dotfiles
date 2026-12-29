@@ -27,7 +27,7 @@ only_spec=""
 skip_spec=""
 backup_used=0
 
-all_steps=(packages aur postgres-init link shell zen sddm services theme)
+all_steps=(multilib packages aur postgres-init link shell zen sddm services theme)
 steps=()
 
 log()  { printf '[dotfiles] %s\n' "$*"; }
@@ -40,6 +40,7 @@ Usage: ./bootstrap.sh [options]
 
 Installs the packages and links the configuration from this repository.
 The default order is:
+  multilib  enable [multilib] when needed; sync package databases
   packages  install package lists with pacman
   aur       build AUR-only packages from packages/aur.txt with makepkg
   postgres-init  initialize the PostgreSQL cluster; the service stays disabled
@@ -205,6 +206,30 @@ render_zen_desktop() {
 }
 
 # ── packages ──────────────────────────────────────────────────────────────
+configure_multilib() {
+  local pacman_conf=/etc/pacman.conf
+
+  if grep -q '^[[:space:]]*\[multilib\][[:space:]]*$' "$pacman_conf"; then
+    log "multilib repository already enabled"
+    return 0
+  fi
+
+  log "enabling multilib repository (needed for Portproton and 32-bit packages)"
+  if grep -q '^#\[multilib\]' "$pacman_conf"; then
+    run sudo sed -i \
+      '/^#\[multilib\]/,/^#Include = \/etc\/pacman.d\/mirrorlist/ { s/^#\[multilib\]/[multilib]/; s/^#Include = \/etc\/pacman.d\/mirrorlist/Include = \/etc\/pacman.d\/mirrorlist/; }' \
+      "$pacman_conf"
+  else
+    if ((dry_run)); then
+      log "[dry-run] append [multilib] section to $pacman_conf"
+    else
+      printf '\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n' | sudo tee -a "$pacman_conf" >/dev/null
+    fi
+  fi
+
+  run sudo pacman -Sy
+}
+
 install_packages() {
   local package_files=() entries=()
   local file line
@@ -251,6 +276,8 @@ install_packages() {
 install_aur() {
   local aur_file="$repo_dir/packages/aur.txt" line package tmp
   local -a entries=()
+
+  configure_multilib
 
   [[ -f "$aur_file" ]] || return 0
   while IFS= read -r line || [[ -n "$line" ]]; do
@@ -620,6 +647,7 @@ log "steps: ${steps[*]}"
 
 for step in "${steps[@]}"; do
   case "$step" in
+    multilib) configure_multilib ;;
     packages) install_packages ;;
     aur)      install_aur ;;
     postgres-init) init_postgres_cluster ;;

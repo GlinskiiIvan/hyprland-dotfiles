@@ -17,3 +17,8 @@ texlive-xetex
 
 # Typst typesetting system.
 typst
+
+# OCR engine with English and Russian language data.
+tesseract
+tesseract-data-eng
+tesseract-data-rus
