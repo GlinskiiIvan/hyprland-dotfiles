@@ -66,8 +66,11 @@ cd ~/dotfiles
 
 - `fzf --zsh`;
 - `zoxide init zsh`;
-- `atuin init zsh`;
-- `pokemon-colorscripts -r` при старте терминала.
+- `atuin init zsh`.
+
+### Kitty
+
+`configs/kitty/start-shell.sh` запускает `pokemon-colorscripts -r` при открытии нового окна Kitty, а затем запускает обычный `$SHELL`. Поэтому покемон не появляется при каждом вложенном запуске zsh.
 
 ### PostgreSQL
 
@@ -375,7 +378,7 @@ git pull --ff-only
 | `litecli` | SQLite CLI с автодополнением. |
 | `insomnia-bin` | GUI-клиент для API. |
 | `onlyoffice-bin` | Офисный пакет ONLYOFFICE для DOCX, XLSX, PPTX и других форматов. |
-| `pokemon-colorscripts-git` | Случайный Pokemon ASCII при старте zsh. |
+| `pokemon-colorscripts-git` | Случайный Pokemon ASCII при старте окна Kitty. |
 | `2048-tui` | Игра 2048 в терминале. |
 | `setrixtui` | Головоломка Setrix в терминале. |
 | `portproton` | Запуск Windows-игр; нужны Vulkan-драйверы. |

@@ -40,9 +40,10 @@ cd ~/dotfiles
    `~/.dotfiles-backup-<дата-время>`, затем создаёт симлинки на этот
    репозиторий.
 4. Ставит Oh My Zsh, `zsh-autosuggestions`, `zsh-syntax-highlighting` и
-   powerlevel10k. В `.zshrc` подключает интеграции `fzf`, `zoxide`,
-   `atuin` и `pokemon-colorscripts`, если соответствующие команды доступны.
-   При интерактивном запуске может предложить сменить login shell на zsh.
+   powerlevel10k. В `.zshrc` подключает интеграции `fzf`, `zoxide`
+   и `atuin`, если соответствующие команды доступны. Покемон в Kitty
+   запускается из `configs/kitty/start-shell.sh`. При интерактивном
+   запуске может предложить сменить login shell на zsh.
 5. Устанавливает Zen Browser из официального tarball, создаёт первый
    профиль в headless-режиме и подключает к нему только `chrome/` и
    `user.js`.
@@ -333,10 +334,15 @@ sudo systemctl enable --now valkey.service
 
 - `fzf --zsh`;
 - `zoxide init zsh`;
-- `atuin init zsh`;
-- `pokemon-colorscripts -r` при старте терминала.
+- `atuin init zsh`.
 
 Промпт остаётся на powerlevel10k.
+
+## Интеграции в Kitty
+
+`configs/kitty/start-shell.sh` запускает `pokemon-colorscripts -r` при
+открытии нового окна Kitty, а затем запускает обычный `$SHELL`. Поэтому
+покемон не появляется при каждом вложенном запуске zsh.
 
 ## Обновление конфигов
 

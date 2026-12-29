@@ -24,6 +24,7 @@ application/vnd.openxmlformats-officedocument.presentationml.presentation=libreo
 application/vnd.ms-powerpoint.presentation.macroEnabled.12=libreoffice-impress.desktop
 application/vnd.oasis.opendocument.presentation=libreoffice-impress.desktop
 application/pdf=org.pwmt.zathura.desktop
+x-scheme-handler/insomnia=insomnia.desktop
 
 [Added Associations]
 x-scheme-handler/http=zen.desktop;
@@ -51,3 +52,4 @@ application/vnd.openxmlformats-officedocument.presentationml.presentation=libreo
 application/vnd.ms-powerpoint.presentation.macroEnabled.12=libreoffice-impress.desktop;onlyoffice-desktopeditors.desktop;
 application/vnd.oasis.opendocument.presentation=libreoffice-impress.desktop;onlyoffice-desktopeditors.desktop;
 application/pdf=org.pwmt.zathura.desktop;
+x-scheme-handler/insomnia=insomnia.desktop;
