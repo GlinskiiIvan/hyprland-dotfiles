@@ -11,6 +11,3 @@ configs/zen/chrome/zen-themes.css
 *.log
 *.bak
 *~
-
-# Local working reports and generators. Only final PDFs go to docs/.
-reports/
